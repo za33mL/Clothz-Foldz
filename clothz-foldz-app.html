@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-midnight">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="clothZ&amp;foldZ - 41 source-grounded folding techniques, drawer geometry engine, and storage accessory matcher." />
+<title>clothZ&amp;foldZ // Wardrobe Systems</title>
+<style>
+/* ============================================================
+   clothZ&foldZ - midnight / neon design system
+   Hand-written CSS. No CDN, no external fonts, works offline.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --void: #04050a;
+  --ink: #070910;
+  --panel: #0a0d16;
+  --panel-2: #0d111c;
+  --raise: #121726;
+  --line: #1d2438;
+  --line-soft: #141a29;
+  --line-bright: #58729c;
+
+  --text: #e8eef7;
+  --muted: #8b93a8;
+  --dim: #5d6578;
+
+  --cyan: #00f0ff;
+  --magenta: #ff2bd6;
+  --lime: #c6ff2e;
+  --violet: #9a6bff;
+  --amber: #ffb020;
+
+  --cyan-dim: rgba(0, 240, 255, 0.14);
+  --magenta-dim: rgba(255, 43, 214, 0.14);
+  --lime-dim: rgba(198, 255, 46, 0.12);
+
+  --shadow-neon: 0 0 0 1px rgba(0,240,255,.22), 0 0 28px -8px rgba(0,240,255,.45);
+  --shadow-card: 0 18px 40px -28px #000, inset 0 1px 0 rgba(255,255,255,.03);
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --r: 2px;
+  --maxw: 1280px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--void);
+  background-image:
+    radial-gradient(900px 520px at 12% -10%, rgba(0,240,255,.10), transparent 60%),
+    radial-gradient(760px 460px at 92% 0%, rgba(255,43,214,.09), transparent 62%),
+    radial-gradient(900px 600px at 50% 120%, rgba(154,107,255,.07), transparent 65%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* blueprint grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(120,150,200,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,150,200,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 78%);
+}
+
+/* film grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+::selection { background: var(--cyan); color: #04050a; }
+
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--cyan); text-decoration-color: rgba(0,240,255,.35); }
+img, svg { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* ---------- layout ---------- */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(180deg, rgba(4,5,10,.94), rgba(4,5,10,.78));
+  border-bottom: 1px solid var(--line);
+}
+.topbar__in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand__mark {
+  width: 34px; height: 34px; flex: none;
+  border: 1px solid rgba(0,240,255,.5);
+  box-shadow: 0 0 18px -4px rgba(0,240,255,.6), inset 0 0 14px -6px rgba(0,240,255,.8);
+  display: grid; place-items: center;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+  background: linear-gradient(145deg, rgba(0,240,255,.18), rgba(255,43,214,.10));
+}
+.brand__mark svg { width: 18px; height: 18px; }
+.brand__name {
+  display: block;
+  font-size: 15px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.brand__name b { color: var(--cyan); font-weight: 700; }
+.brand__name i { color: var(--magenta); font-style: normal; }
+.brand__meta {
+  display: block;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+  color: var(--dim); text-transform: uppercase; white-space: nowrap;
+  margin-top: 2px;
+}
+.topbar__spacer { flex: 1; }
+.tally { display: flex; gap: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.tally b { display: block; color: var(--text); font-size: 15px; letter-spacing: .04em; }
+@media (max-width: 860px) { .tally { display: none; } }
+
+/* ---------- tabs ---------- */
+.tabs {
+  position: sticky; top: 64px; z-index: 35;
+  background: rgba(4,5,10,.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.tabs__in {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+}
+.tabs__in::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative;
+  appearance: none; border: 0; background: transparent;
+  padding: 15px 16px 14px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dim); white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .16s ease, border-color .16s ease;
+}
+.tab span.n { color: var(--dim); opacity: .7; margin-right: 7px; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--cyan); border-bottom-color: var(--cyan); text-shadow: 0 0 22px rgba(0,240,255,.55); }
+.tab[aria-selected="true"] span.n { color: var(--cyan); opacity: 1; }
+@media (max-width: 620px) { .tab { padding: 13px 11px; font-size: 10px; letter-spacing: .08em; } }
+@media (max-width: 780px) {
+  .tabs__in { flex-wrap: wrap; overflow: visible; padding: 0 10px; }
+  .tab { flex: 0 0 auto; padding: 11px 10px 10px; }
+}
+
+/* ---------- generic type ---------- */
+.eyebrow {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--cyan);
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+h1.view__title {
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1.02; letter-spacing: -.03em; font-weight: 700;
+  margin: 12px 0 10px;
+}
+h1.view__title em { font-style: normal; color: transparent; -webkit-text-stroke: 1px rgba(0,240,255,.65); }
+.view__lede { color: var(--muted); max-width: 68ch; font-size: 15px; }
+.view { padding: 40px 0 0; }
+.view__head { margin-bottom: 28px; }
+.mono { font-family: var(--mono); }
+
+/* ---------- controls ---------- */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(13,17,28,.9), rgba(10,13,22,.7));
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.field { position: relative; display: flex; align-items: center; }
+.field svg { position: absolute; left: 12px; width: 15px; height: 15px; color: var(--dim); pointer-events: none; }
+.input, .select {
+  background: #06080f;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  border-radius: 0;
+  min-width: 0;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.input::placeholder { color: var(--dim); }
+.input:focus, .select:focus { outline: none; border-color: rgba(0,240,255,.55); box-shadow: 0 0 0 1px rgba(0,240,255,.25), 0 0 22px -10px rgba(0,240,255,.7); }
+.select { appearance: none; padding-right: 34px; cursor: pointer; }
+.field--select::after {
+  content: ""; position: absolute; right: 13px; width: 0; height: 0;
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid var(--muted); pointer-events: none;
+}
+.search { width: 100%; padding-left: 36px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+.search-wrap { flex: 1 1 240px; }
+.filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge-count {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted);
+  padding: 6px 10px; border: 1px solid var(--line-soft); background: #06080f;
+}
+.badge-count b { color: var(--cyan); }
+
+/* ---------- buttons ---------- */
+.btn {
+  appearance: none; border: 1px solid var(--line); background: #0a0e18;
+  color: var(--text); padding: 9px 14px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color .16s, color .16s, background .16s, box-shadow .16s;
+}
+.btn svg { width: 14px; height: 14px; }
+.btn:hover { border-color: rgba(0,240,255,.5); color: var(--cyan); box-shadow: 0 0 24px -14px var(--cyan); }
+.btn:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+.btn--primary {
+  background: linear-gradient(135deg, rgba(0,240,255,.16), rgba(154,107,255,.12));
+  border-color: rgba(0,240,255,.55); color: #d9fdff;
+  box-shadow: 0 0 0 1px rgba(0,240,255,.12), 0 12px 34px -22px var(--cyan);
+}
+.btn--primary:hover { color: #fff; background: linear-gradient(135deg, rgba(0,240,255,.28), rgba(255,43,214,.16)); }
+.btn--ghost { background: transparent; }
+.btn--icon { padding: 9px; }
+.btn--sm { padding: 6px 10px; font-size: 10px; }
+
+/* ---------- chips ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 7px; border: 1px solid var(--line); color: var(--muted);
+  background: rgba(255,255,255,.015);
+}
+.chip--cyan { color: var(--cyan); border-color: rgba(0,240,255,.35); background: var(--cyan-dim); }
+.chip--magenta { color: var(--magenta); border-color: rgba(255,43,214,.35); background: var(--magenta-dim); }
+.chip--lime { color: var(--lime); border-color: rgba(198,255,46,.32); background: var(--lime-dim); }
+.chip--violet { color: var(--violet); border-color: rgba(154,107,255,.35); background: rgba(154,107,255,.12); }
+.chip--amber { color: var(--amber); border-color: rgba(255,176,32,.32); background: rgba(255,176,32,.1); }
+.chip--solid { background: var(--cyan); color: #04050a; border-color: var(--cyan); font-weight: 700; }
+
+/* ---------- cards ---------- */
+.grid { display: grid; gap: 14px; }
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); }
+
+.card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(16,21,34,.95), rgba(8,11,19,.98));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  overflow: hidden;
+}
+.card::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px;
+  background: linear-gradient(225deg, var(--line) 50%, transparent 50%);
+  transition: background .18s;
+}
+.card:hover { border-color: rgba(0,240,255,.38); transform: translateY(-2px); box-shadow: 0 22px 50px -32px var(--cyan), var(--shadow-card); }
+.card:hover::after { background: linear-gradient(225deg, var(--cyan) 50%, transparent 50%); }
+.card__art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(0,240,255,.08), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120,150,200,.05) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(120,150,200,.05) 0 1px, transparent 1px 22px),
+    #060810;
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.card__art svg { width: 100%; height: 100%; }
+.card__art .art-index {
+  position: absolute; left: 10px; bottom: 8px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .18em; color: var(--dim);
+}
+.card__body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.card__kicker { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card__cat { font-family: var(--mono); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--magenta); }
+.card__time { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.card__title { font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+.card__garment { font-size: 12px; color: var(--muted); }
+.card__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--line-soft); margin-top: 4px; }
+.card__cue { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: var(--dim); text-transform: uppercase; }
+.card:hover .card__cue { color: var(--cyan); }
+.empty {
+  padding: 60px 20px; text-align: center; border: 1px dashed var(--line);
+  color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+}
+
+/* ---------- panel ---------- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13,17,28,.92), rgba(8,11,19,.96));
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.panel__title { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--text); }
+.panel__title b { color: var(--cyan); }
+.panel__note { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: .08em; }
+.hr { height: 1px; background: var(--line-soft); border: 0; margin: 16px 0; }
+
+.callout {
+  border-left: 2px solid var(--cyan);
+  background: linear-gradient(90deg, rgba(0,240,255,.07), transparent 70%);
+  padding: 12px 14px; font-size: 13px; color: #c7d3e4;
+}
+.callout--magenta { border-left-color: var(--magenta); background: linear-gradient(90deg, rgba(255,43,214,.07), transparent 70%); }
+.callout--lime { border-left-color: var(--lime); background: linear-gradient(90deg, rgba(198,255,46,.06), transparent 70%); }
+.callout b { color: var(--text); }
+.callout__label { font-family: var(--mono); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan); display: block; margin-bottom: 4px; }
+.callout--magenta .callout__label { color: var(--magenta); }
+.callout--lime .callout__label { color: var(--lime); }
+
+/* ---------- modal ---------- */
+.modal-scrim {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(2,3,6,.82);
+  backdrop-filter: blur(10px);
+  display: grid; place-items: start center;
+  padding: 5vh 16px 6vh;
+  overflow-y: auto;
+  animation: fade .18s ease both;
+}
+.modal {
+  position: relative; width: min(1080px, 100%);
+  background: linear-gradient(165deg, #0c111c, #06080f 70%);
+  border: 1px solid rgba(0,240,255,.28);
+  box-shadow: 0 40px 90px -40px #000, 0 0 90px -60px var(--cyan);
+  animation: rise .22s cubic-bezier(.2,.8,.2,1) both;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+.modal__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  background: rgba(0,240,255,.03);
+}
+.modal__crumb { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.modal__crumb b { color: var(--cyan); }
+.modal__body { padding: 22px; }
+.modal__head { margin-bottom: 20px; }
+.modal__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.modal__split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; }
+@media (max-width: 880px) { .modal__split { grid-template-columns: 1fr; } }
+.modal__title { font-size: clamp(22px, 3vw, 32px); line-height: 1.1; letter-spacing: -.02em; margin: 8px 0 6px; }
+.modal__sub { color: var(--muted); font-size: 13px; }
+.modal__meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
+.steps li {
+  position: relative; padding: 11px 12px 11px 44px;
+  border: 1px solid var(--line-soft); background: rgba(255,255,255,.012);
+  font-size: 13.5px; color: #cdd7e6;
+}
+.steps li::before {
+  counter-increment: s; content: counter(s, decimal-leading-zero);
+  position: absolute; left: 12px; top: 12px;
+  font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .1em;
+}
+.steps li:hover { border-color: rgba(0,240,255,.3); background: rgba(0,240,255,.04); }
+.figure-frame {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(100% 100% at 50% 0%, rgba(0,240,255,.07), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(120,150,200,.05) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(120,150,200,.05) 0 1px, transparent 1px 26px),
+    #05070d;
+  padding: 8px;
+}
+.figure-frame svg { width: 100%; height: auto; }
+.figure-cap {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim);
+  padding: 8px 4px 0;
+}
+
+/* ---------- visualizer ---------- */
+.viz { display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .viz { grid-template-columns: 1fr; } }
+.viz__stage {
+  position: relative; border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 90% at 50% 0%, rgba(0,240,255,.08), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(120,150,200,.055) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(120,150,200,.055) 0 1px, transparent 1px 30px),
+    #05070d;
+  min-height: 420px;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.viz__stage svg { width: 100%; max-width: 660px; height: 100%; min-height: 420px; margin: 0 auto; }
+.viz__toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.viz__progress { flex: 1 1 140px; height: 3px; background: var(--line); position: relative; overflow: hidden; min-width: 90px; }
+.viz__progress i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--cyan), var(--magenta)); box-shadow: 0 0 12px var(--cyan); transition: width .3s ease; }
+.viz__counter { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); }
+.viz__side { display: grid; gap: 14px; }
+.viz__steplist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 320px; overflow-y: auto; }
+.viz__steplist li {
+  display: grid; grid-template-columns: 22px 1fr; gap: 10px;
+  padding: 9px 10px; border: 1px solid transparent; border-left: 2px solid var(--line);
+  font-size: 13px; color: var(--muted); cursor: pointer; background: transparent; text-align: left;
+  transition: all .15s ease;
+}
+.viz__steplist li .idx { font-family: var(--mono); font-size: 10px; color: var(--dim); padding-top: 2px; }
+.viz__steplist li:hover { color: var(--text); background: rgba(255,255,255,.02); }
+.viz__steplist li[aria-current="true"] { border-left-color: var(--cyan); background: rgba(0,240,255,.06); color: var(--text); }
+.viz__steplist li[aria-current="true"] .idx { color: var(--cyan); }
+
+/* ---------- calculator ---------- */
+.calc { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 940px) { .calc { grid-template-columns: 1fr; } }
+.fieldset { display: grid; gap: 12px; }
+.dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.num { display: grid; gap: 4px; }
+.num label { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.num input {
+  width: 100%; background: #06080f; border: 1px solid var(--line);
+  padding: 9px 10px; font-family: var(--mono); font-size: 14px; color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.num input:focus { outline: none; border-color: rgba(0,240,255,.5); box-shadow: 0 0 20px -12px var(--cyan); }
+.qty-row {
+  display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px;
+  padding: 8px 10px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.012);
+}
+.qty-row .sw { width: 3px; height: 26px; box-shadow: 0 0 10px currentColor; }
+.qty-row .qname { font-size: 12.5px; }
+.qty-row .qname small { display: block; font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .08em; }
+.qty-row input {
+  width: 62px; background: #06080f; border: 1px solid var(--line); text-align: right;
+  padding: 6px 8px; font-family: var(--mono); font-size: 13px;
+}
+.meter { height: 8px; background: #06080f; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--lime), var(--cyan) 60%, var(--magenta)); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line-soft); padding: 10px 12px; background: rgba(255,255,255,.015); }
+.stat__k { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.stat__v { font-family: var(--mono); font-size: 20px; color: var(--text); letter-spacing: -.02em; }
+.stat__v small { font-size: 10px; color: var(--muted); letter-spacing: .06em; }
+.stat--accent .stat__v { color: var(--cyan); text-shadow: 0 0 22px rgba(0,240,255,.35); }
+.plan-svg { border: 1px solid var(--line); background: #05070d; }
+.plan-svg svg { width: 100%; height: auto; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px; }
+thead th {
+  text-align: left; font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--dim); padding: 11px 12px; border-bottom: 1px solid var(--line); background: #070a12; white-space: nowrap;
+}
+tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); color: #c2cddd; vertical-align: top; }
+tbody tr:hover td { background: rgba(0,240,255,.035); color: var(--text); }
+tbody tr:last-child td { border-bottom: 0; }
+td .strong { color: var(--text); font-weight: 600; }
+.mono-sm { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ---------- accessories ---------- */
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.acc { border: 1px solid var(--line); background: linear-gradient(160deg, rgba(15,20,32,.9), rgba(7,10,17,.96)); padding: 16px; display: grid; gap: 8px; position: relative; }
+.acc__num { font-family: var(--mono); font-size: 9px; letter-spacing: .2em; color: var(--dim); }
+.acc__name { font-size: 14px; font-weight: 650; }
+.acc__spec { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .02em; }
+.acc__use { font-size: 12px; color: var(--muted); }
+.acc__src { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: .06em; border-top: 1px dashed var(--line-soft); padding-top: 8px; }
+
+/* ---------- rotation ---------- */
+.phases { display: grid; gap: 0; }
+.phase { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line-soft); }
+.phase:last-child { border-bottom: 0; }
+.phase__n { font-family: var(--mono); font-size: 26px; color: transparent; -webkit-text-stroke: 1px rgba(0,240,255,.5); line-height: 1; }
+.phase__t { font-size: 15px; font-weight: 650; margin-bottom: 4px; }
+.phase__d { font-size: 13px; color: var(--muted); }
+.containers { display: grid; gap: 8px; }
+.container-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+  padding: 10px 12px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.015);
+}
+.container-row .c-name { font-size: 13px; }
+.container-row .c-tags { font-family: var(--mono); font-size: 9.5px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ---------- footer ---------- */
+.footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.footer b { color: var(--muted); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  z-index: 120; padding: 10px 16px; background: #0b1018;
+  border: 1px solid rgba(0,240,255,.45); color: var(--text);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  box-shadow: 0 20px 50px -24px #000, 0 0 40px -20px var(--cyan);
+  animation: rise .2s ease both;
+}
+
+/* ---------- animation ---------- */
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+@keyframes pulseGlow { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+.fold-line { animation: dash 1.6s linear infinite; }
+.pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- scrollbar ---------- */
+* { scrollbar-width: thin; scrollbar-color: #232c42 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #05070c; }
+::-webkit-scrollbar-thumb { background: #1d2438; border: 2px solid #05070c; }
+::-webkit-scrollbar-thumb:hover { background: #2a3550; }
+
+/* ---------- print ---------- */
+@media print {
+  body { background: #fff; color: #000; }
+  body::before, body::after, .topbar, .tabs, .footer, .viz__toolbar { display: none; }
+  .panel, .card, .figure-frame { border-color: #999; background: #fff; box-shadow: none; clip-path: none; }
+  .view__title, .card__title, .acc__name { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16v3H4z"/><path d="M4 11h16v3H4z" opacity=".75"/><path d="M4 16h16v3H4z" opacity=".5"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand__name">cloth<b>Z</b> &amp; fold<i>Z</i></span>
+        <span class="brand__meta">Wardrobe Systems / v1.0</span>
+      </span>
+    </div>
+    <div class="topbar__spacer"></div>
+    <div class="tally">
+      <div><b id="tally-methods">41</b>Methods</div>
+      <div><b id="tally-types">10</b>Garment Types</div>
+      <div><b id="tally-tools">9</b>Accessories</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Application views">
+  <div class="tabs__in" id="tabs">
+    <button class="tab" role="tab" data-view="directory" aria-selected="true"><span class="n">01</span>Directory</button>
+    <button class="tab" role="tab" data-view="visualizer" aria-selected="false"><span class="n">02</span>Visualizer</button>
+    <button class="tab" role="tab" data-view="calculator" aria-selected="false"><span class="n">03</span>Geometry</button>
+    <button class="tab" role="tab" data-view="accessories" aria-selected="false"><span class="n">04</span>Accessories</button>
+    <button class="tab" role="tab" data-view="rotation" aria-selected="false"><span class="n">05</span>Rotation</button>
+  </div>
+</nav>
+
+<div class="shell">
+  <main id="app-root" aria-live="polite"></main>
+  <footer class="footer">
+    <span><b>clothZ&amp;foldZ</b> // source-grounded wardrobe systems</span>
+    <span>41 techniques &middot; 10 categories &middot; 9 accessories &middot; offline build</span>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<script>
+/* ==========================================================================
+   clothZ&foldZ - shape library
+   Hand-authored garment silhouettes drawn for a 200x200 technical plate.
+   Every shape returns layered SVG: body, seams, ribbing, hardware, grain.
+   ========================================================================== */
+const V = { cyan: 'var(--cyan)', magenta: 'var(--magenta)', lime: 'var(--lime)', violet: 'var(--violet)' };
+
+const SVG_DEFS = '<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>' +
+  '<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#1a2540"/><stop offset=".55" stop-color="#0d1526"/><stop offset="1" stop-color="#070b14"/>' +
+  '</linearGradient>' +
+  '<linearGradient id="gBody2" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#172033"/><stop offset="1" stop-color="#080c15"/>' +
+  '</linearGradient>' +
+  '<linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#8fa6c9" stop-opacity=".95"/><stop offset="1" stop-color="#3b4a66" stop-opacity=".55"/>' +
+  '</linearGradient>' +
+  '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+    '<line x1="0" y1="0" x2="0" y2="6" stroke="var(--cyan)" stroke-opacity=".30" stroke-width="1"/>' +
+  '</pattern>' +
+  '<pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse">' +
+    '<path d="M0 3.5h7M3.5 0v7" stroke="#5b7aa8" stroke-opacity=".13" stroke-width=".7"/>' +
+  '</pattern>' +
+  '<filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%">' +
+    '<feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+  '</filter>' +
+  '<filter id="fSoft" x="-40%" y="-40%" width="180%" height="180%">' +
+    '<feGaussianBlur stdDeviation="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>' +
+  '</filter>' +
+  '<marker id="arwC" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+    '<path d="M0 0.6 L10 5 L0 9.4 z" fill="var(--magenta)"/></marker>' +
+  '<marker id="arwL" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+    '<path d="M0 0.6 L10 5 L0 9.4 z" fill="var(--lime)"/></marker>' +
+  '<marker id="arwK" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+    '<path d="M0 0.6 L10 5 L0 9.4 z" fill="#8fa6c9"/></marker>' +
+'</defs></svg>';
+
+/* ---- shared bits ------------------------------------------------------- */
+const seam = (d, extra) => '<path d="' + d + '" fill="none" stroke="#7d93b8" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="2 3" ' + (extra || '') + '/>';
+const stitch = (d, col) => '<path d="' + d + '" fill="none" stroke="' + (col || '#8fa6c9') + '" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="1.2 2.6" stroke-linecap="round"/>';
+const rib = (x1, x2, y1, y2, n) => {
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const x = x1 + ((x2 - x1) / (n - 1)) * i;
+    out += '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="#8fa6c9" stroke-opacity=".28" stroke-width=".7"/>';
+  }
+  return out;
+};
+const eyelet = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="1.5" fill="none" stroke="#8fa6c9" stroke-opacity=".6" stroke-width=".7"/>';
+
+/* ---- silhouettes ------------------------------------------------------- */
+const SHAPES = {
+  tee: () => [
+    '<path d="M62 38 L86 28 Q100 24 114 28 L138 38 L162 66 L138 84 L124 68 L124 172 L76 172 L76 68 L62 84 L38 66 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M86 28 Q100 42 114 28" fill="none" stroke="#8fa6c9" stroke-opacity=".75" stroke-width="1.1"/>',
+    '<path d="M86 28 Q100 42 114 28" fill="none" stroke="var(--cyan)" stroke-opacity=".35" stroke-width="2.4" filter="url(#fGlow)"/>',
+    seam('M76 68 L76 44'), seam('M124 68 L124 44'),
+    seam('M76 68 L92 62'), seam('M124 68 L108 62'),
+    stitch('M78 165 L122 165'), stitch('M40 70 L60 82'), stitch('M160 70 L140 82'),
+    '<path d="M100 50 L100 168" stroke="#5b7aa8" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="6 4"/>',
+    '<line x1="100" y1="12" x2="100" y2="20" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".8"/>'
+  ].join(''),
+
+  longsleeve: (o) => {
+    const cuff = o && o.cuff;
+    return [
+      '<path d="M62 38 L86 28 Q100 24 114 28 L138 38 L166 76 L170 150 L148 154 L140 96 L124 70 L124 172 L76 172 L76 70 L60 96 L52 154 L30 150 L34 76 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+      '<path d="M86 28 Q100 42 114 28" fill="none" stroke="#8fa6c9" stroke-opacity=".8" stroke-width="1.1"/>',
+      '<path d="M86 28 Q100 42 114 28" fill="none" stroke="var(--cyan)" stroke-opacity=".32" stroke-width="2.4" filter="url(#fGlow)"/>',
+      seam('M76 70 L60 92'), seam('M124 70 L140 92'),
+      seam('M76 70 L124 70', 'stroke-dasharray="0"'),
+      stitch('M78 165 L122 165'),
+      cuff ? stitch('M30 148 L52 152', 'var(--lime)') + stitch('M148 152 L170 148', 'var(--lime)') : '',
+      stitch('M34 76 L30 150'), stitch('M166 76 L170 150'),
+      '<path d="M100 52 L100 168" stroke="#5b7aa8" stroke-opacity=".14" stroke-width=".7" stroke-dasharray="6 4"/>'
+    ].join('');
+  },
+
+  sock: () => [
+    '<path d="M84 30 L116 30 L116 108 C116 116 122 121 132 124 L146 129 C154 132 157 141 152 148 C147 155 137 157 129 154 L96 145 C87 142 84 135 84 127 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    rib(86, 114, 32, 52, 9),
+    stitch('M84 56 L116 56'),
+    '<path d="M116 108 C122 112 126 116 132 118" fill="none" stroke="#8fa6c9" stroke-opacity=".4" stroke-width=".8" stroke-dasharray="2 3"/>',
+    '<path d="M96 138 C110 142 124 147 134 150" fill="none" stroke="#8fa6c9" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>',
+    stitch('M90 143 L140 152'),
+    '<circle cx="100" cy="36" r="1.4" fill="var(--magenta)" opacity=".8"/>'
+  ].join(''),
+
+  briefs: () => [
+    '<path d="M60 48 L140 48 L140 66 C140 106 124 146 100 146 C76 146 60 106 60 66 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<rect x="60" y="48" width="80" height="9" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".55" stroke-width=".9"/>',
+    rib(62, 138, 50, 55, 12),
+    '<ellipse cx="79" cy="123" rx="12" ry="19" transform="rotate(-13 79 123)" fill="#05070d" stroke="var(--line-bright)" stroke-opacity=".8" stroke-width=".9"/>',
+    '<ellipse cx="121" cy="123" rx="12" ry="19" transform="rotate(13 121 123)" fill="#05070d" stroke="var(--line-bright)" stroke-opacity=".8" stroke-width=".9"/>',
+    '<path d="M100 88 L100 118" stroke="#8fa6c9" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>',
+    stitch('M68 118 C76 136 88 144 100 144', 'var(--lime)'),
+    stitch('M132 118 C124 136 112 144 100 144', 'var(--lime)'),
+    eyelet(100, 52)
+  ].join(''),
+
+  bra: () => [
+    '<path d="M48 78 C58 62 78 58 94 66 L100 74 L106 66 C122 58 142 62 152 78 C158 92 154 112 140 120 C126 128 110 120 104 104 L100 96 L96 104 C90 120 74 128 60 120 C46 112 42 92 48 78 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M100 74 L100 96" stroke="#8fa6c9" stroke-opacity=".6" stroke-width=".9"/>',
+    '<path d="M66 62 L60 40 M134 62 L140 40" fill="none" stroke="#8fa6c9" stroke-opacity=".7" stroke-width="1.1"/>',
+    seam('M48 92 C60 106 76 112 90 108'), seam('M152 92 C140 106 124 112 110 108'),
+    stitch('M56 116 C70 124 86 120 96 108'),
+    stitch('M144 116 C130 124 114 120 104 108'),
+    '<circle cx="100" cy="84" r="2" fill="var(--magenta)" opacity=".85"/>'
+  ].join(''),
+
+  pants: (o) => {
+    const len = (o && o.short) ? 108 : 168;
+    return [
+      '<path d="M62 34 L138 34 L136 ' + (len + 6) + ' L112 ' + (len + 6) + ' L100 88 L88 ' + (len + 6) + ' L64 ' + (len + 6) + ' Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+      '<rect x="62" y="34" width="76" height="10" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".9"/>',
+      eyelet(72, 39), eyelet(128, 39),
+      '<path d="M100 44 L100 62" stroke="#8fa6c9" stroke-opacity=".7" stroke-width=".9"/>',
+      seam('M72 60 L72 88'), seam('M128 60 L128 88'),
+      '<path d="M104 96 L104 ' + len + ' M96 96 L96 ' + len + '" stroke="#5b7aa8" stroke-opacity=".2" stroke-width=".7" stroke-dasharray="6 4"/>',
+      stitch('M66 ' + (len + 2) + ' L92 ' + (len + 2), 'var(--lime)'),
+      stitch('M108 ' + (len + 2) + ' L134 ' + (len + 2), 'var(--lime)'),
+      '<path d="M62 34 L138 34" stroke="var(--cyan)" stroke-opacity=".3" stroke-width="2" filter="url(#fGlow)"/>'
+    ].join('');
+  },
+
+  sweater: () => [
+    '<path d="M60 40 L84 30 Q100 26 116 30 L140 40 L168 80 L156 90 L144 96 L134 78 L134 166 L66 166 L66 78 L56 96 L44 90 L32 80 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M84 30 Q100 46 116 30" fill="none" stroke="#8fa6c9" stroke-opacity=".8" stroke-width="1.2"/>',
+    '<path d="M84 30 Q100 46 116 30" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-width="2.6" filter="url(#fGlow)"/>',
+    '<rect x="66" y="152" width="68" height="14" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".45" stroke-width=".9"/>',
+    rib(68, 132, 153, 165, 14),
+    seam('M66 78 L56 94'), seam('M134 78 L144 94'),
+    '<path d="M66 120 L134 120 M66 140 L134 140" stroke="#5b7aa8" stroke-opacity=".18" stroke-width=".7" stroke-dasharray="5 5"/>',
+    seam('M100 30 L100 100', 'stroke-dasharray="3 4"')
+  ].join(''),
+
+  cardigan: () => [
+    '<path d="M60 40 L84 30 Q100 26 116 30 L140 40 L168 80 L156 90 L144 96 L134 78 L134 166 L104 166 L100 60 L96 166 L66 166 L66 78 L56 96 L44 90 L32 80 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M84 30 Q100 46 116 30" fill="none" stroke="#8fa6c9" stroke-opacity=".8" stroke-width="1.2"/>',
+    '<path d="M100 60 L100 166" stroke="#0a0f1c" stroke-width="3"/><path d="M100 60 L100 166" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="2 2"/>',
+    '<circle cx="88" cy="84" r="2.2" fill="none" stroke="#8fa6c9" stroke-opacity=".7"/><circle cx="88" cy="104" r="2.2" fill="none" stroke="#8fa6c9" stroke-opacity=".7"/><circle cx="88" cy="124" r="2.2" fill="none" stroke="#8fa6c9" stroke-opacity=".7"/>',
+    rib(66, 132, 154, 165, 12),
+    '<rect x="66" y="152" width="68" height="14" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".4" stroke-width=".9"/>'
+  ].join(''),
+
+  hoodie: () => [
+    '<path d="M68 48 C62 16 138 16 132 48 C124 39 76 39 68 48 Z" fill="#0d1526" stroke="var(--line-bright)" stroke-width="1.1"/>',
+    '<path d="M74 44 C82 30 118 30 126 44" fill="none" stroke="#8fa6c9" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="3 3"/>',
+    '<path d="M64 46 L84 34 Q100 30 116 34 L138 46 L166 90 L145 103 L130 82 L130 174 L70 174 L70 82 L55 103 L34 90 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M84 34 Q100 50 116 34" fill="none" stroke="#8fa6c9" stroke-opacity=".8" stroke-width="1.1"/>',
+    '<path d="M84 34 Q100 50 116 34" fill="none" stroke="var(--cyan)" stroke-opacity=".3" stroke-width="2.2" filter="url(#fGlow)"/>',
+    '<path d="M91 42 L89 74" stroke="#8fa6c9" stroke-opacity=".65" stroke-width=".9"/>',
+    '<path d="M109 42 L111 74" stroke="#8fa6c9" stroke-opacity=".65" stroke-width=".9"/>',
+    '<rect x="87" y="74" width="4" height="7" rx="1" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".6" stroke-width=".7"/>',
+    '<rect x="109" y="74" width="4" height="7" rx="1" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".6" stroke-width=".7"/>',
+    '<path d="M78 126 L122 126 L122 162 L78 162 Z" fill="#0b1224" stroke="#8fa6c9" stroke-opacity=".4" stroke-width=".9"/>',
+    '<path d="M78 126 L92 140 M122 126 L108 140" stroke="#8fa6c9" stroke-opacity=".4" stroke-width=".9"/>',
+    seam('M70 82 L86 76'), seam('M130 82 L114 76'),
+    stitch('M72 167 L128 167'), stitch('M36 92 L52 100'), stitch('M164 92 L148 100'),
+    '<path d="M100 56 L100 166" stroke="#5b7aa8" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="6 4"/>'
+  ].join(''),
+
+  jacket: () => [
+    '<path d="M62 38 L88 28 L100 44 L112 28 L138 38 L168 78 L146 94 L134 74 L134 170 L100 170 L100 50 L66 170 L66 170 L66 74 L54 94 L32 78 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M88 28 L100 44 L112 28" fill="none" stroke="#8fa6c9" stroke-opacity=".8" stroke-width="1.1"/>',
+    '<path d="M100 50 L100 170" stroke="#0a0f1c" stroke-width="3"/>',
+    '<path d="M100 50 L100 170" stroke="var(--cyan)" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="3 2.5"/>',
+    '<path d="M100 62 L106 62 L106 66 L100 66 Z" fill="#8fa6c9" fill-opacity=".5"/>',
+    stitch('M70 166 L96 166', 'var(--lime)'), stitch('M104 166 L130 166', 'var(--lime)'),
+    seam('M66 74 L54 92'), seam('M134 74 L146 92'),
+    '<path d="M128 96 L134 102" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".9"/>'
+  ].join(''),
+
+  sheet: () => [
+    '<path d="M52 44 C70 38 130 38 148 44 C154 62 154 138 148 156 C130 162 70 162 52 156 C46 138 46 62 52 44 Z" fill="url(#gBody2)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M52 44 C70 38 130 38 148 44" fill="none" stroke="#8fa6c9" stroke-opacity=".6" stroke-width="1"/>',
+    '<path d="M52 156 C70 162 130 162 148 156" fill="none" stroke="#8fa6c9" stroke-opacity=".6" stroke-width="1"/>',
+    seam('M60 52 C74 68 74 74 66 86'), seam('M140 52 C126 68 126 74 134 86'),
+    seam('M60 148 C74 132 74 126 66 114'), seam('M140 148 C126 132 126 126 134 114'),
+    '<path d="M52 44 L64 56 M148 44 L136 56 M52 156 L64 144 M148 156 L136 144" stroke="var(--lime)" stroke-opacity=".55" stroke-width="1.2"/>',
+    '<path d="M100 58 L100 142" stroke="#5b7aa8" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="6 4"/>',
+    '<path d="M70 100 L130 100" stroke="#5b7aa8" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="6 4"/>'
+  ].join(''),
+
+  duvet: () => [
+    '<rect x="52" y="48" width="100" height="112" rx="9" fill="#0b1120" stroke="#8fa6c9" stroke-opacity=".35" stroke-width="1"/>',
+    '<rect x="48" y="44" width="104" height="114" rx="9" fill="#0b1224" stroke="#8fa6c9" stroke-opacity=".45" stroke-width="1"/>',
+    '<rect x="44" y="40" width="112" height="116" rx="9" fill="url(#gBody2)" stroke="var(--line-bright)" stroke-width="1.3"/>',
+    '<path d="M44 74 L156 74 M44 108 L156 108 M44 138 L156 138" stroke="#7d93b8" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="4 4"/>',
+    '<path d="M44 40 L156 156 M156 40 L44 156" stroke="#7d93b8" stroke-opacity=".22" stroke-width=".8"/>',
+    '<path d="M78 40 L78 156 M122 40 L122 156" stroke="#7d93b8" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="4 4"/>',
+    '<rect x="44" y="40" width="112" height="15" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".45" stroke-width=".9"/>',
+    '<path d="M44 47 L156 47" stroke="var(--cyan)" stroke-opacity=".35" stroke-width="1.6" filter="url(#fGlow)"/>',
+    stitch('M50 152 L150 152'), stitch('M49 47 L49 151'), stitch('M151 47 L151 151'),
+    '<circle cx="100" cy="60" r="1.6" fill="var(--lime)" opacity=".7"/>'
+  ].join(''),
+
+  towel: () => [
+    '<rect x="46" y="52" width="108" height="96" rx="3" fill="url(#gBody2)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<rect x="46" y="52" width="108" height="96" fill="url(#weave)"/>',
+    '<rect x="58" y="52" width="8" height="96" fill="var(--lime)" fill-opacity=".18" stroke="var(--lime)" stroke-opacity=".45" stroke-width=".8"/>',
+    '<rect x="134" y="52" width="8" height="96" fill="var(--lime)" fill-opacity=".18" stroke="var(--lime)" stroke-opacity=".45" stroke-width=".8"/>',
+    stitch('M50 58 L50 142'), stitch('M150 58 L150 142'),
+    '<path d="M78 52 L78 148 M100 52 L100 148 M122 52 L122 148" stroke="#5b7aa8" stroke-opacity=".14" stroke-width=".7" stroke-dasharray="5 5"/>'
+  ].join(''),
+
+  tie: () => [
+    '<path d="M94 26 L106 26 L112 40 L106 52 L100 46 L94 52 Z" fill="#0d1526" stroke="#8fa6c9" stroke-opacity=".7" stroke-width="1"/>',
+    '<path d="M96 52 L104 52 L110 74 L106 150 L100 172 L94 150 L90 74 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M96 58 L104 58 M93 86 L107 86 M91 120 L109 120" stroke="#8fa6c9" stroke-opacity=".35" stroke-width=".9"/>',
+    '<path d="M100 60 L100 166" stroke="#5b7aa8" stroke-opacity=".2" stroke-width=".7" stroke-dasharray="5 4"/>',
+    stitch('M97 150 L103 150', 'var(--lime)')
+  ].join(''),
+
+  scarf: () => [
+    '<path d="M52 40 C74 34 126 34 148 40 C150 56 150 72 148 88 C126 82 74 82 52 88 C50 72 50 56 52 40 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M52 96 C74 90 126 90 148 96 C150 120 148 144 146 158 C124 164 76 164 54 158 C52 144 50 120 52 96 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M52 88 C74 82 126 82 148 88" fill="none" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="2 3"/>',
+    '<path d="M52 96 C74 90 126 90 148 96" fill="none" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="2 3"/>',
+    seam('M62 44 L62 84'), seam('M138 44 L138 84'), seam('M62 100 L62 156'), seam('M138 100 L138 156'),
+    '<path d="M56 158 L56 172 M64 158 L64 172 M72 158 L72 172 M128 158 L128 172 M136 158 L136 172 M144 158 L144 172" stroke="var(--lime)" stroke-opacity=".45" stroke-width="1"/>'
+  ].join(''),
+
+  belt: () => [
+    '<path d="M74 46 C112 40 140 62 140 92 C140 122 116 142 88 140 C64 138 48 124 48 104 C48 88 58 76 74 74 C88 72 100 80 100 94 C100 104 94 110 86 110" fill="none" stroke="#8fa6c9" stroke-opacity=".55" stroke-width="3.2" stroke-linecap="round"/>',
+    '<path d="M74 46 C112 40 140 62 140 92 C140 122 116 142 88 140 C64 138 48 124 48 104 C48 88 58 76 74 74 C88 72 100 80 100 94 C100 104 94 110 86 110" fill="none" stroke="var(--cyan)" stroke-opacity=".28" stroke-width="5" filter="url(#fSoft)"/>',
+    '<rect x="104" y="52" width="18" height="22" rx="2" fill="#0d1526" stroke="var(--magenta)" stroke-opacity=".7" stroke-width="1.2"/>',
+    '<path d="M113 52 L113 74" stroke="var(--magenta)" stroke-opacity=".6" stroke-width="1"/>',
+    '<circle cx="146" cy="104" r="1.6" fill="none" stroke="#8fa6c9" stroke-opacity=".5"/>',
+    '<circle cx="141" cy="118" r="1.6" fill="none" stroke="#8fa6c9" stroke-opacity=".5"/>'
+  ].join(''),
+
+  gymkit: () => [
+    '<path d="M70 34 L88 27 Q100 24 112 27 L130 34 L150 56 L132 70 L122 58 L122 104 L78 104 L78 58 L68 70 L50 56 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2" transform="translate(0,-6) scale(.92) translate(8,4)"/>',
+    '<path d="M72 112 L128 112 L127 174 L106 174 L103 138 L97 138 L94 174 L73 174 Z" fill="url(#gBody2)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<rect x="72" y="112" width="56" height="7" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".45" stroke-width=".8"/>',
+    stitch('M77 170 L92 170', 'var(--lime)'), stitch('M108 170 L123 170', 'var(--lime)'),
+    '<path d="M88 27 Q100 38 112 27" fill="none" stroke="#8fa6c9" stroke-opacity=".6" stroke-width="1"/>',
+    '<path d="M100 120 L100 170" stroke="#5b7aa8" stroke-opacity=".18" stroke-width=".7" stroke-dasharray="5 4"/>'
+  ].join(''),
+
+  pajama: () => [
+    '<path d="M62 40 L84 31 Q100 27 116 31 L138 40 L162 74 L146 86 L136 72 L136 112 L64 112 L64 72 L54 86 L38 74 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M84 31 Q100 44 116 31" fill="none" stroke="#8fa6c9" stroke-opacity=".7" stroke-width="1"/>',
+    '<path d="M74 64 L126 64 M74 80 L126 80 M74 96 L126 96" stroke="var(--violet)" stroke-opacity=".25" stroke-width=".8"/>',
+    '<circle cx="84" cy="54" r="1.4" fill="var(--violet)" opacity=".6"/><circle cx="112" cy="72" r="1.4" fill="var(--violet)" opacity=".6"/><circle cx="94" cy="90" r="1.4" fill="var(--violet)" opacity=".6"/>',
+    '<path d="M70 122 L130 122 L128 176 L104 176 L102 146 L98 146 L96 176 L72 176 Z" fill="url(#gBody2)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<rect x="70" y="122" width="60" height="7" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".4" stroke-width=".8"/>',
+    stitch('M74 172 L94 172', 'var(--lime)'), stitch('M106 172 L126 172', 'var(--lime)')
+  ].join(''),
+
+  coat: () => [
+    '<path d="M58 44 L84 30 L100 50 L116 30 L142 44 L174 88 L160 146 L146 136 L134 100 L134 174 L66 174 L66 100 L54 136 L40 146 L26 88 Z" fill="url(#gBody)" stroke="var(--line-bright)" stroke-width="1.2"/>',
+    '<path d="M84 30 L100 50 L90 64 L76 46 Z" fill="#0d1526" stroke="#8fa6c9" stroke-opacity=".7" stroke-width="1"/>',
+    '<path d="M116 30 L100 50 L110 64 L124 46 Z" fill="#0d1526" stroke="#8fa6c9" stroke-opacity=".7" stroke-width="1"/>',
+    '<path d="M100 50 L100 172" stroke="#0a0f1c" stroke-width="3.4"/>',
+    '<path d="M100 50 L100 172" stroke="var(--cyan)" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="3 4"/>',
+    '<path d="M93 66 L93 168 M107 66 L107 168" stroke="#8fa6c9" stroke-opacity=".28" stroke-width=".7" stroke-dasharray="4 4"/>',
+    '<circle cx="93" cy="88" r="1.7" fill="#0a0f1c" stroke="#8fa6c9" stroke-opacity=".7" stroke-width=".7"/>',
+    '<circle cx="107" cy="88" r="1.7" fill="#0a0f1c" stroke="#8fa6c9" stroke-opacity=".7" stroke-width=".7"/>',
+    '<circle cx="93" cy="110" r="1.7" fill="#0a0f1c" stroke="#8fa6c9" stroke-opacity=".7" stroke-width=".7"/>',
+    '<circle cx="107" cy="110" r="1.7" fill="#0a0f1c" stroke="#8fa6c9" stroke-opacity=".7" stroke-width=".7"/>',
+    '<rect x="62" y="128" width="76" height="8" fill="#101a2c" stroke="#8fa6c9" stroke-opacity=".5" stroke-width=".8"/>',
+    '<rect x="95" y="126" width="10" height="12" fill="none" stroke="var(--cyan)" stroke-opacity=".55" stroke-width=".9"/>',
+    '<path d="M68 148 L88 148 M112 148 L132 148" stroke="#8fa6c9" stroke-opacity=".3" stroke-width=".8"/>',
+    stitch('M64 168 L136 168'), stitch('M28 90 L42 98'), stitch('M172 90 L158 98'),
+    '<path d="M100 58 L100 124" stroke="#5b7aa8" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="6 4"/>'
+  ].join('')
+};
+
+const SHAPE_FOR = {
+  'Shirts': 'tee', 'Socks': 'sock', 'Underwear': 'briefs', 'Pants': 'pants',
+  'Knitwear': 'sweater', 'Outerwear': 'hoodie', 'Bedding': 'sheet',
+  'Accessories': 'tie', 'Activewear': 'gymkit', 'Loungewear': 'pajama'
+};
+
+function shapeMarkup(key, opts) {
+  const fn = SHAPES[key] || SHAPES.tee;
+  return '<g class="garment">' + fn(opts || {}) + '</g>';
+}
+/* ==========================================================================
+   Fold-pattern engine
+   Each pattern is a small set of neon crease lines, direction arrows and
+   callout badges drawn over the garment plate. Patterns are geometric and
+   scale with the plate, so one pattern reads correctly on every silhouette.
+   ========================================================================== */
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+const P = { x0: 54, y0: 34, x1: 146, y1: 170 };
+const pw = () => P.x1 - P.x0;
+const ph = () => P.y1 - P.y0;
+
+const crease = (x1, y1, x2, y2, col) =>
+  '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (col || 'var(--cyan)') + '" stroke-width="1.1" stroke-opacity=".9" stroke-dasharray="5 4" class="fold-line" filter="url(#fGlow)"/>';
+
+const arrow = (d, col) =>
+  '<path d="' + d + '" fill="none" stroke="' + (col || 'var(--magenta)') + '" stroke-width="1.4" stroke-linecap="round" marker-end="url(#' + ((col || '').indexOf('lime') > -1 ? 'arwL' : (col || '').indexOf('cyan') > -1 ? 'arwK' : 'arwC') + ')" opacity=".95"/>';
+
+const dot = (x, y, label, col) =>
+  '<g><circle cx="' + x + '" cy="' + y + '" r="7" fill="#04050a" stroke="' + (col || 'var(--lime)') + '" stroke-width="1.1"/>' +
+  '<text x="' + x + '" y="' + (y + 2.6) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7" fill="' + (col || 'var(--lime)') + '">' + esc(label) + '</text></g>';
+
+const tag = (x, y, text, col) =>
+  '<text x="' + x + '" y="' + y + '" font-family="ui-monospace,monospace" font-size="4.6" letter-spacing=".9" fill="' + (col || '#8fa6c9') + '" opacity=".95">' + esc(text) + '</text>';
+
+/* pattern catalogue: returns { creases, arrows, dots, tags } */
+const PATTERNS = {
+  idle: () => [],
+
+  lay: () => [
+    arrow('M84 16 C84 22 84 26 84 30'), arrow('M100 12 L100 26'), arrow('M116 16 C116 22 116 26 116 30'),
+    tag(104, 14, 'FLAT LAY')
+  ],
+
+  'vthird-l': () => {
+    const x = P.x0 + pw() / 3;
+    return [crease(x, P.y0 - 4, x, P.y1 + 2), arrow('M' + (P.x0 - 12) + ' ' + (P.y0 + ph() / 2) + ' L' + (x - 6) + ' ' + (P.y0 + ph() / 2)), tag(x + 4, P.y0 - 8, '1/3')];
+  },
+
+  'vthird-r': () => {
+    const x = P.x1 - pw() / 3;
+    return [crease(x, P.y0 - 4, x, P.y1 + 2), arrow('M' + (P.x1 + 12) + ' ' + (P.y0 + ph() / 2) + ' L' + (x + 6) + ' ' + (P.y0 + ph() / 2)), tag(x - 12, P.y0 - 8, '1/3')];
+  },
+
+  vthirds: () => {
+    const a = P.x0 + pw() / 3, b = P.x1 - pw() / 3;
+    return [crease(a, P.y0 - 4, a, P.y1 + 2), crease(b, P.y0 - 4, b, P.y1 + 2),
+      tag(a + 3, P.y0 - 8, '3A'), tag(b - 12, P.y0 - 8, '3B'),
+      arrow('M' + (P.x0 - 10) + ' ' + (P.y0 + ph() * .42) + ' L' + (a - 5) + ' ' + (P.y0 + ph() * .42)),
+      arrow('M' + (P.x1 + 10) + ' ' + (P.y0 + ph() * .58) + ' L' + (b + 5) + ' ' + (P.y0 + ph() * .58))];
+  },
+
+  'half-v': () => {
+    const x = (P.x0 + P.x1) / 2;
+    return [crease(x, P.y0 - 4, x, P.y1 + 2), arrow('M' + (x - 26) + ' ' + (P.y0 + ph() / 2) + ' L' + (x - 4) + ' ' + (P.y0 + ph() / 2)), arrow('M' + (x + 26) + ' ' + (P.y0 + ph() / 2) + ' L' + (x + 4) + ' ' + (P.y0 + ph() / 2))];
+  },
+
+  'half-h': () => {
+    const y = (P.y0 + P.y1) / 2;
+    return [crease(P.x0 - 4, y, P.x1 + 4, y), arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y1 + 12) + ' L' + (P.x0 + pw() / 2) + ' ' + (y + 5)), tag(P.x1 + 6, y - 3, 'H/2')];
+  },
+
+  'hthird-b': () => {
+    const y = P.y1 - ph() / 3;
+    return [crease(P.x0 - 4, y, P.x1 + 4, y), arrow('M' + (P.x0 + pw() * .35) + ' ' + (P.y1 + 12) + ' L' + (P.x0 + pw() * .35) + ' ' + (y + 5)), tag(P.x1 + 6, y - 3, '1/3 UP')];
+  },
+
+  'hthird-t': () => {
+    const y = P.y0 + ph() / 3;
+    return [crease(P.x0 - 4, y, P.x1 + 4, y), arrow('M' + (P.x0 + pw() * .65) + ' ' + (P.y0 - 10) + ' L' + (P.x0 + pw() * .65) + ' ' + (y - 4)), tag(P.x1 + 6, y - 3, '1/3 DN')];
+  },
+
+  roll: () => {
+    const cx = (P.x0 + P.x1) / 2, cy = (P.y0 + P.y1) / 2;
+    return [
+      arrow('M' + (cx - 34) + ' ' + (cy + 26) + ' C' + (cx - 20) + ' ' + (cy + 34) + ' ' + (cx + 8) + ' ' + (cy + 26) + ' ' + (cx + 20) + ' ' + (cy + 4)),
+      arrow('M' + (cx - 30) + ' ' + (cy + 6) + ' C' + (cx - 16) + ' ' + (cy + 14) + ' ' + (cx + 8) + ' ' + (cy + 6) + ' ' + (cx + 16) + ' ' + (cy - 14)),
+      arrow('M' + (cx - 24) + ' ' + (cy - 16) + ' C' + (cx - 12) + ' ' + (cy - 6) + ' ' + (cx + 4) + ' ' + (cy - 10) + ' ' + (cx + 10) + ' ' + (cy - 24)),
+      tag(cx + 24, cy + 32, 'ROLL', 'var(--magenta)')
+    ];
+  },
+
+  envelope: () => [
+    arrow('M' + (P.x0 + 6) + ' ' + (P.y0 + 6) + ' L' + (P.x0 + pw() * .4) + ' ' + (P.y0 + ph() * .4)),
+    arrow('M' + (P.x1 - 6) + ' ' + (P.y0 + 6) + ' L' + (P.x1 - pw() * .4) + ' ' + (P.y0 + ph() * .4)),
+    arrow('M' + (P.x0 + 6) + ' ' + (P.y1 - 6) + ' L' + (P.x0 + pw() * .4) + ' ' + (P.y1 - ph() * .4)),
+    arrow('M' + (P.x1 - 6) + ' ' + (P.y1 - 6) + ' L' + (P.x1 - pw() * .4) + ' ' + (P.y1 - ph() * .4)),
+    '<rect x="' + (P.x0 + pw() * .3) + '" y="' + (P.y0 + ph() * .3) + '" width="' + (pw() * .4) + '" height="' + (ph() * .4) + '" fill="url(#hatch)" stroke="var(--lime)" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="3 3"/>',
+    tag(P.x0 + pw() * .3, P.y0 + ph() * .3 - 4, 'POCKET', 'var(--lime)')
+  ],
+
+  cross: () => [
+    crease(P.x0 + 10, P.y0 + 10, P.x1 - 10, P.y1 - 10, 'var(--violet)'),
+    crease(P.x1 - 10, P.y0 + 10, P.x0 + 10, P.y1 - 10, 'var(--violet)'),
+    tag(P.x0 + 12, P.y1 + 12, 'PERPENDICULAR +', 'var(--violet)')
+  ],
+
+  quad: () => {
+    const cx = (P.x0 + P.x1) / 2, cy = (P.y0 + P.y1) / 2;
+    return [crease(cx, P.y0 - 2, cx, P.y1 + 2), crease(P.x0 - 2, cy, P.x1 + 2, cy),
+      arrow('M' + (P.x0 + 14) + ' ' + (P.y0 + 12) + ' L' + (cx - 8) + ' ' + (cy - 8)),
+      arrow('M' + (P.x1 - 14) + ' ' + (P.y0 + 12) + ' L' + (cx + 8) + ' ' + (cy - 8)),
+      arrow('M' + (P.x0 + 14) + ' ' + (P.y1 - 12) + ' L' + (cx - 8) + ' ' + (cy + 8)),
+      arrow('M' + (P.x1 - 14) + ' ' + (P.y1 - 12) + ' L' + (cx + 8) + ' ' + (cy + 8)),
+      tag(cx + 6, cy - 6, '4x')];
+  },
+
+  pinch: () => [
+    dot(P.x0 + 12, P.y0 + 8, 'A'), dot(P.x1 - 22, P.y0 + 8, 'B'), dot(P.x1 - 6, P.y1 - 10, 'C'),
+    arrow('M' + (P.x0 + 16) + ' ' + (P.y0 + 12) + ' C' + (P.x0 + 30) + ' ' + (P.y0 + 40) + ' ' + (P.x1 - 34) + ' ' + (P.y0 + 42) + ' ' + (P.x1 - 24) + ' ' + (P.y0 + 14)),
+    arrow('M' + (P.x1 - 18) + ' ' + (P.y0 + 16) + ' C' + (P.x1 - 6) + ' ' + (P.y0 + 48) + ' ' + (P.x1 - 10) + ' ' + (P.y1 - 30) + ' ' + (P.x1 - 8) + ' ' + (P.y1 - 14)),
+    tag(P.x0 + 4, P.y1 + 12, 'PINCH A>B, CROSS TO C', 'var(--magenta)')
+  ],
+
+  nest: () => [
+    '<path d="M' + (P.x0 + 4) + ' ' + (P.y0 + ph() * .6) + ' C' + (P.x0 + 20) + ' ' + (P.y0 + ph() * .25) + ' ' + (P.x1 - 20) + ' ' + (P.y0 + ph() * .25) + ' ' + (P.x1 - 4) + ' ' + (P.y0 + ph() * .6) + '" fill="none" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="4 4"/>',
+    '<path d="M' + (P.x0 + 16) + ' ' + (P.y0 + ph() * .72) + ' C' + (P.x0 + 30) + ' ' + (P.y0 + ph() * .45) + ' ' + (P.x1 - 30) + ' ' + (P.y0 + ph() * .45) + ' ' + (P.x1 - 16) + ' ' + (P.y0 + ph() * .72) + '" fill="none" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>',
+    arrow('M' + (P.x0 + 18) + ' ' + (P.y0 + ph() * .4) + ' L' + (P.x0 + 40) + ' ' + (P.y0 + ph() * .55)),
+    arrow('M' + (P.x1 - 18) + ' ' + (P.y0 + ph() * .4) + ' L' + (P.x1 - 40) + ' ' + (P.y0 + ph() * .55)),
+    tag(P.x0 + 6, P.y0 + ph() * .9, 'NEST CUPS', 'var(--magenta)')
+  ],
+
+  coil: () => [
+    '<path d="M100 100 m-6 0 a6 6 0 1 0 12 0 a12 12 0 1 0 -24 0 a18 18 0 1 0 36 0 a24 24 0 1 0 -48 0 a30 30 0 1 0 60 0" fill="none" stroke="var(--cyan)" stroke-width="1" stroke-opacity=".85" stroke-dasharray="4 3" class="fold-line"/>',
+    arrow('M108 138 C122 132 130 120 132 108'),
+    tag(P.x0 - 2, P.y1 + 12, 'COIL OUTWARD', 'var(--magenta)')
+  ],
+
+  file: () => [
+    '<line x1="' + P.x0 + '" y1="' + (P.y0 + 2) + '" x2="' + P.x0 + '" y2="' + (P.y1 - 2) + '" stroke="var(--cyan)" stroke-opacity=".35" stroke-width=".9" stroke-dasharray="4 4"/>',
+    '<line x1="' + P.x1 + '" y1="' + (P.y0 + 2) + '" x2="' + P.x1 + '" y2="' + (P.y1 - 2) + '" stroke="var(--cyan)" stroke-opacity=".35" stroke-width=".9" stroke-dasharray="4 4"/>',
+    '<line x1="' + P.x0 + '" y1="' + (P.y0 + 2) + '" x2="' + P.x1 + '" y2="' + (P.y0 + 2) + '" stroke="var(--cyan)" stroke-opacity=".35" stroke-width=".9" stroke-dasharray="4 4"/>',
+    arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y1 + 12) + ' L' + (P.x0 + pw() / 2) + ' ' + (P.y1 - 4)),
+    tag(P.x1 + 4, P.y1 - 2, 'ON EDGE')
+  ],
+
+  stack: () => [
+    '<line x1="' + (P.x0 - 6) + '" y1="' + (P.y0 + ph() * .55) + '" x2="' + (P.x1 + 6) + '" y2="' + (P.y0 + ph() * .55) + '" stroke="var(--lime)" stroke-width="1.6" stroke-opacity=".7"/>',
+    '<line x1="' + (P.x0 - 6) + '" y1="' + (P.y0 + ph() * .8) + '" x2="' + (P.x1 + 6) + '" y2="' + (P.y0 + ph() * .8) + '" stroke="var(--lime)" stroke-width="1.6" stroke-opacity=".45"/>',
+    arrow('M' + (P.x0 + pw() * .3) + ' ' + (P.y0 + ph() * .3) + ' L' + (P.x0 + pw() * .3) + ' ' + (P.y0 + ph() * .52)),
+    tag(P.x1 - 6, P.y0 + ph() * .55 - 4, 'SHELF', 'var(--lime)')
+  ],
+
+  hang: () => [
+    '<line x1="' + (P.x0 - 12) + '" y1="' + (P.y0 - 14) + '" x2="' + (P.x1 + 12) + '" y2="' + (P.y0 - 14) + '" stroke="#8fa6c9" stroke-width="2" stroke-opacity=".8"/>',
+    '<path d="M100 ' + (P.y0 - 14) + ' L100 ' + (P.y0 - 4) + '" stroke="#8fa6c9" stroke-width="1"/>',
+    '<path d="M100 ' + (P.y0 - 4) + ' L92 ' + (P.y0 + 2) + ' M100 ' + (P.y0 - 4) + ' L108 ' + (P.y0 + 2) + '" stroke="var(--cyan)" stroke-width="1.4"/>',
+    tag(P.x0 - 12, P.y0 - 18, 'ROD', 'var(--cyan)')
+  ],
+
+  compress: () => [
+    arrow('M' + (P.x0 - 12) + ' ' + (P.y0 + ph() * .4) + ' L' + (P.x0 + 18) + ' ' + (P.y0 + ph() * .4)),
+    arrow('M' + (P.x1 + 12) + ' ' + (P.y0 + ph() * .4) + ' L' + (P.x1 - 18) + ' ' + (P.y0 + ph() * .4)),
+    arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y1 + 12) + ' L' + (P.x0 + pw() / 2) + ' ' + (P.y1 - 14)),
+    tag(P.x0 + 6, P.y1 + 14, 'COMPRESS')
+  ],
+
+  diagonal: () => [
+    crease(P.x0 + 4, P.y0 + 4, P.x1 - 4, P.y1 - 4),
+    arrow('M' + (P.x0 + 10) + ' ' + (P.y0 + 22) + ' L' + (P.x0 + 30) + ' ' + (P.y0 + 34)),
+    tag(P.x0 + 6, P.y1 + 12, 'SHOULDER TO HEM', 'var(--cyan)')
+  ],
+
+  'pocket-tuck': () => [
+    '<rect x="' + (P.x0 + pw() * .28) + '" y="' + (P.y0 + 4) + '" width="' + (pw() * .44) + '" height="14" fill="#101a2c" stroke="var(--lime)" stroke-opacity=".6" stroke-width=".9"/>',
+    arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y1 - 18) + ' L' + (P.x0 + pw() / 2) + ' ' + (P.y0 + 22)),
+    tag(P.x0 + pw() * .28 + 2, P.y0 + 28, 'TUCK', 'var(--lime)')
+  ],
+
+  'hood-tuck': () => [
+    '<path d="M' + (P.x0 + pw() * .3) + ' ' + (P.y0 + 2) + ' C' + (P.x0 + pw() * .34) + ' ' + (P.y0 - 14) + ' ' + (P.x0 + pw() * .66) + ' ' + (P.y0 - 14) + ' ' + (P.x0 + pw() * .7) + ' ' + (P.y0 + 2) + '" fill="#0d1526" stroke="var(--cyan)" stroke-opacity=".6" stroke-width="1"/>',
+    arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y0 + ph() * .62) + ' C' + (P.x0 + pw() / 2 + 10) + ' ' + (P.y0 + ph() * .4) + ' ' + (P.x0 + pw() / 2 + 6) + ' ' + (P.y0 + ph() * .18) + ' ' + (P.x0 + pw() / 2) + ' ' + (P.y0 + 6)),
+    tag(P.x0, P.y1 + 12, 'INTO HOOD', 'var(--magenta)')
+  ],
+
+  board: () => [
+    '<rect x="' + (P.x0 - 6) + '" y="' + (P.y0 - 6) + '" width="' + (pw() + 12) + '" height="' + (ph() + 12) + '" fill="none" stroke="var(--lime)" stroke-opacity=".5" stroke-width="1.2"/>',
+    crease(P.x0 + pw() / 3, P.y0 - 6, P.x0 + pw() / 3, P.y1 + 6, 'var(--lime)'),
+    crease(P.x1 - pw() / 3, P.y0 - 6, P.x1 - pw() / 3, P.y1 + 6, 'var(--lime)'),
+    crease(P.x0 - 6, P.y0 + ph() * .34, P.x1 + 6, P.y0 + ph() * .34, 'var(--lime)'),
+    tag(P.x0 - 4, P.y1 + 16, '3 x 2 PANEL BOARD', 'var(--lime)')
+  ],
+
+  quarter: () => {
+    const cx = (P.x0 + P.x1) / 2, cy = (P.y0 + P.y1) / 2;
+    return [crease(cx, P.y0 - 2, cx, P.y1 + 2), crease(P.x0 - 2, cy, P.x1 + 2, cy),
+      arrow('M' + (P.x0 + 10) + ' ' + (P.y0 + 10) + ' L' + (cx - 10) + ' ' + (cy - 10)),
+      arrow('M' + (P.x0 + 10) + ' ' + (P.y1 - 6) + ' L' + (cx - 10) + ' ' + (cy + 10)),
+      tag(cx + 6, cy + 26, 'QUARTER')];
+  },
+
+  'sleeve-x': () => [
+    crease(P.x0 + 2, P.y0 + ph() * .3, P.x1 - 2, P.y0 + ph() * .55, 'var(--violet)'),
+    crease(P.x1 - 2, P.y0 + ph() * .3, P.x0 + 2, P.y0 + ph() * .55, 'var(--violet)'),
+    arrow('M' + (P.x0 + 12) + ' ' + (P.y0 + ph() * .34) + ' L' + (P.x0 + pw() * .46) + ' ' + (P.y0 + ph() * .46)),
+    arrow('M' + (P.x1 - 12) + ' ' + (P.y0 + ph() * .34) + ' L' + (P.x1 - pw() * .46) + ' ' + (P.y0 + ph() * .46)),
+    tag(P.x0 + 2, P.y1 + 12, 'SLEEVES X', 'var(--violet)')
+  ],
+
+  pillowcase: () => [
+    '<rect x="' + (P.x0 + 6) + '" y="' + (P.y0 + ph() * .16) + '" width="' + (pw() - 12) + '" height="' + (ph() * .6) + '" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="4 4"/>',
+    arrow('M' + (P.x0 + pw() / 2) + ' ' + (P.y0 + ph() * .95) + ' L' + (P.x0 + pw() / 2) + ' ' + (P.y0 + ph() * .42)),
+    tag(P.x0 + 10, P.y0 + ph() * .16 - 4, 'PILLOWCASE SLEEVE')
+  ],
+
+  'fold-line-single': () => [crease(P.x0 - 4, (P.y0 + P.y1) / 2, P.x1 + 4, (P.y0 + P.y1) / 2)]
+};
+
+function patternMarkup(key) {
+  const fn = PATTERNS[key];
+  return fn ? fn().filter(Boolean).join('') : '';
+}
+
+/* ---- plate furniture --------------------------------------------------- */
+function plateFurniture(opts) {
+  const o = opts || {};
+  let s = '';
+  // registration corners
+  s += '<g stroke="var(--cyan)" stroke-opacity=".35" stroke-width="1" fill="none">' +
+    '<path d="M8 18 L8 8 L18 8"/><path d="M182 8 L192 8 L192 18"/>' +
+    '<path d="M192 182 L192 192 L182 192"/><path d="M18 192 L8 192 L8 182"/></g>';
+  // ruler ticks
+  s += '<g stroke="#7d93b8" stroke-opacity=".28" stroke-width=".7">';
+  for (let i = 0; i <= 10; i++) {
+    const y = 26 + i * 14.4;
+    s += '<line x1="4" y1="' + y + '" x2="' + (i % 5 === 0 ? 11 : 7) + '" y2="' + y + '"/>';
+  }
+  s += '</g>';
+  if (o.stepLabel) s += tag(12, 192, o.stepLabel, 'var(--cyan)');
+  if (o.index) s += '<text x="176" y="196" text-anchor="end" font-family="ui-monospace,monospace" font-size="7" letter-spacing="1.4" fill="#5d6578">' + esc(o.index) + '</text>';
+  if (o.scale) {
+    s += '<g><line x1="140" y1="188" x2="176" y2="188" stroke="#7d93b8" stroke-opacity=".6" stroke-width="1"/>' +
+      '<line x1="140" y1="184" x2="140" y2="192" stroke="#7d93b8" stroke-opacity=".6"/>' +
+      '<line x1="176" y1="184" x2="176" y2="192" stroke="#7d93b8" stroke-opacity=".6"/></g>' + tag(140, 182, '10 CM');
+  }
+  return s;
+}
+
+/* ---- main renderer ----------------------------------------------------- */
+function diagram(tech, stepIndex, opts) {
+  const o = opts || {};
+  const steps = tech.steps || [];
+  const idx = Math.max(0, Math.min(stepIndex == null ? 0 : stepIndex, Math.max(0, steps.length - 1)));
+  const step = steps[idx] || {};
+  const shapeKey = tech.shape || SHAPE_FOR[tech.category] || 'tee';
+  const prev = idx > 0 && steps[idx - 1] ? steps[idx - 1].o : null;
+  const prevMarkup = prev ? '<g opacity=".22">' + patternMarkup(prev) + '</g>' : '';
+  const label = o.showPattern === false ? '' : (step.o ? String(step.o).replace(/-/g, ' ').toUpperCase() : '');
+
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(tech.technique + ' - step ' + (idx + 1) + ' of ' + steps.length) + '">' +
+    plateFurniture({ stepLabel: o.plateLabel || label, index: o.index, scale: o.scale }) +
+    '<g opacity=".95">' + shapeMarkup(shapeKey, tech.shapeOpts) + '</g>' +
+    prevMarkup +
+    '<g>' + patternMarkup(step.o || 'idle') + '</g>' +
+    '</svg>';
+}
+
+/* compact art for directory cards */
+function cardArt(tech, i) {
+  const steps = tech.steps || [];
+  const last = Math.max(0, steps.length - 1);
+  return '<svg viewBox="8 2 184 184" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+    '<g opacity=".9">' + shapeMarkup(tech.shape || SHAPE_FOR[tech.category] || 'tee', tech.shapeOpts) + '</g>' +
+    '<g opacity=".8">' + patternMarkup(steps[last] && steps[last].o) + '</g>' +
+    '</svg>' +
+    '<span class="art-index">FIG. ' + String(i + 1).padStart(2, '0') + ' / ' + esc(tech.category.toUpperCase()) + '</span>';
+}
+/* ==========================================================================
+   Master catalogue - part 1 of 3
+   Tuple: (Garment, Technique, Step Sequence, Accessory)
+   Every record carries its source attribution and preservation class.
+   ========================================================================== */
+const TECHNIQUES_A = [
+  {
+    id: 'tshirt-pinch', garment: 'T-Shirt', category: 'Shirts',
+    technique: '3-Second Speed Pinch Fold', difficulty: 'Advanced', time_sec: 3,
+    tags: ['Speed (< 10s)', 'Retail-Standard', 'Stackable'], preserve: 'Neutral',
+    accessory: 'Open Shelves / Drawers', source: 'How to Fold T-Shirts FAST: Pinch fold explained',
+    shape: 'tee',
+    steps: [
+      { t: 'Lay the shirt face down, collar to your left, and smooth both sleeves outward.', o: 'lay' },
+      { t: 'Pinch Point A at the shoulder seam and Point B at mid-body, then cross your right hand to Point C at the hem.', o: 'pinch' },
+      { t: 'Lift the pinched points together and let the shirt fold itself along the diagonal shoulder line.', o: 'diagonal' },
+      { t: 'Tuck the loose sleeve behind the fold and set the bundle down as a clean rectangle.', o: 'vthird-r' }
+    ],
+    pro_tip: 'The pinch is a lever, not a squeeze: keep the fabric taut between A, B and C or the fold lands crooked.'
+  },
+  {
+    id: 'tshirt-konmari', garment: 'Graphic Tee', category: 'Shirts',
+    technique: 'KonMari File Fold (Print-Safe)', difficulty: 'Easy', time_sec: 12,
+    tags: ['Print-Preservation', 'Vertical-File', 'Space-Saving'], preserve: 'Print-Safe',
+    accessory: 'Deep Drawers with Acrylic Dividers', source: 'How to Fold Graphic Tees Without Damaging the Print',
+    shape: 'tee',
+    steps: [
+      { t: 'Lay the shirt face down so the graphic never takes a crease in the first fold.', o: 'lay' },
+      { t: 'Fold the left side and sleeve inward one third, keeping the sleeve flat against the back.', o: 'vthird-l' },
+      { t: 'Fold the right side and sleeve inward one third to form a uniform column.', o: 'vthird-r' },
+      { t: 'Fold the collar down toward the hem, stopping one inch short to leave a hinge gap.', o: 'hthird-t' },
+      { t: 'Fold the remaining column in thirds upward so the tee stands on its edge.', o: 'hthird-b' }
+    ],
+    pro_tip: 'Keeping the print face-down for the first two folds prevents vinyl and screen prints from cracking across sharp creases.'
+  },
+  {
+    id: 'tshirt-ranger', garment: 'T-Shirt', category: 'Shirts',
+    technique: 'Tee Ranger Roll', difficulty: 'Medium', time_sec: 18,
+    tags: ['Travel-Ready', 'Compact-Roll', 'Non-Unraveling'], preserve: 'Neutral',
+    accessory: 'Luggage Packing Cubes', source: 'The Right Way to Fold Your Clothes',
+    shape: 'tee',
+    steps: [
+      { t: 'Lay the tee flat, face down, with the hem closest to you.', o: 'lay' },
+      { t: 'Fold each side inward one third so the body becomes a straight column.', o: 'vthirds' },
+      { t: 'Fold the sleeves back along the column so no fabric sticks out.', o: 'vthird-r' },
+      { t: 'Roll tightly from the hem toward the collar.', o: 'roll' },
+      { t: 'Tuck the collar edge under the last turn to lock the roll shut.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'Roll from hem to collar, never the reverse, so the collar acts as the locking flap.'
+  },
+  {
+    id: 'tshirt-board', garment: 'T-Shirt', category: 'Shirts',
+    technique: 'Folding Board Method', difficulty: 'Easy', time_sec: 5,
+    tags: ['Speed (< 10s)', 'Uniform', 'DIY-Friendly'], preserve: 'Neutral',
+    accessory: 'DIY Clothes-Folding Board', source: 'DIY Clothes-Folding Board - Make Magazine',
+    shape: 'tee',
+    steps: [
+      { t: 'Centre the tee face down on the 3 x 2 panel board with the collar at the top edge.', o: 'board' },
+      { t: 'Flip the left panel over the centre, then the right panel over the left.', o: 'vthirds' },
+      { t: 'Fold the bottom third up over the body.', o: 'hthird-b' },
+      { t: 'Fold the top third down and slide the finished rectangle out of the board.', o: 'hthird-t' }
+    ],
+    pro_tip: 'Tape the seams with a 2 mm expansion gap so the hinge flexes instead of tearing the cardboard.'
+  },
+  {
+    id: 'tshirt-retail', garment: 'T-Shirt', category: 'Shirts',
+    technique: 'Retail Shelf Fold', difficulty: 'Easy', time_sec: 9,
+    tags: ['Retail-Standard', 'Stackable', 'Wrinkle-Free'], preserve: 'Neutral',
+    accessory: 'Short-Hang Modular Shelves', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'tee',
+    steps: [
+      { t: 'Lay the tee face down and smooth every seam flat with the heel of your hand.', o: 'lay' },
+      { t: 'Fold one side back one third, then fold the sleeve back on itself.', o: 'vthird-l' },
+      { t: 'Repeat on the opposite side to build a symmetrical rectangle.', o: 'vthird-r' },
+      { t: 'Fold the hem up to the chest line, then fold once more so the collar sits face-up on top.', o: 'half-h' }
+    ],
+    pro_tip: 'Store the finished block collar-out on the shelf: that edge is the only one a shopper ever lifts.'
+  },
+  {
+    id: 'shirt-longsleeve', garment: 'Long-Sleeve Shirt', category: 'Shirts',
+    technique: 'Cuff-Align Sleeve Fold', difficulty: 'Medium', time_sec: 15,
+    tags: ['Wrinkle-Free', 'Sleeve-Safe', 'Stackable'], preserve: 'Neutral',
+    accessory: 'Clear Acrylic Bins', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'longsleeve',
+    steps: [
+      { t: 'Button the cuffs and lay the shirt face down, sleeves spread wide.', o: 'lay' },
+      { t: 'Fold each sleeve back on itself at the elbow so the cuffs meet the shoulder seam.', o: 'sleeve-x' },
+      { t: 'Fold the left body third over the centre, carrying the sleeve with it.', o: 'vthird-l' },
+      { t: 'Fold the right third over the left and square the shoulders.', o: 'vthird-r' },
+      { t: 'Fold the hem up in halves so the collar faces outward.', o: 'half-h' }
+    ],
+    pro_tip: 'Buttoned cuffs stop the sleeve mouth from collapsing, which is what produces the crease at the forearm.'
+  },
+  {
+    id: 'shirt-dress', garment: 'Dress Shirt', category: 'Shirts',
+    technique: 'Dress Shirt Board Fold', difficulty: 'Advanced', time_sec: 25,
+    tags: ['Wrinkle-Free', 'Travel-Ready', 'Formal'], preserve: 'Neutral',
+    accessory: 'Luggage Packing Cubes', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'longsleeve', shapeOpts: { cuff: true },
+    steps: [
+      { t: 'Button the shirt fully, lay it face down and smooth the yoke flat.', o: 'lay' },
+      { t: 'Fold both sleeves straight back so the cuffs land beside the collar.', o: 'sleeve-x' },
+      { t: 'Fold the shirt body in thirds using the side seams as your register lines.', o: 'vthirds' },
+      { t: 'Fold the hem up to just below the collar, then fold the collar section on top.', o: 'half-h' },
+      { t: 'Slide the packed block into a cube so pressure is distributed, not concentrated.', o: 'compress' }
+    ],
+    pro_tip: 'A shirt folded around its own collar keeps the collar roll intact; never crease across the points.'
+  },
+  {
+    id: 'socks-konmari', garment: 'Socks', category: 'Socks',
+    technique: 'KonMari Sock Fold (Elastic-Safe)', difficulty: 'Easy', time_sec: 10,
+    tags: ['Elastic-Safe', 'Vertical-File', 'Quick'], preserve: 'Elastic-Safe',
+    accessory: '24-Cell Fabric Divider or DIY Felt Accordion', source: 'How to Fold Socks without Stretching Elastic - Texcyle',
+    shape: 'sock',
+    steps: [
+      { t: 'Lay both socks flat directly on top of each other with heels aligned.', o: 'lay' },
+      { t: 'Fold the toe section up one third toward the cuff.', o: 'hthird-b' },
+      { t: 'Fold once more, or in half, until the pair forms a small upright rectangle.', o: 'half-h' },
+      { t: 'Stand the pair vertically on edge in the drawer grid without stretching the cuff.', o: 'file' }
+    ],
+    pro_tip: 'Never roll cuffs over each other; flipping the cuff ruins elastane fibres over time.'
+  },
+  {
+    id: 'socks-square-cross', garment: 'Socks', category: 'Socks',
+    technique: 'Square Cross Method', difficulty: 'Medium', time_sec: 25,
+    tags: ['Ultra-Neat', 'Stackable', 'Space-Saving'], preserve: 'Elastic-Safe',
+    accessory: 'Acrylic Shallow Drawer Trays', source: '6 Ways to Fold Socks / Atoms Sock Guide',
+    shape: 'sock',
+    steps: [
+      { t: 'Lay the first sock vertically flat, heel side facing up.', o: 'lay' },
+      { t: 'Lay the second sock horizontally across the first, forming a perpendicular cross.', o: 'cross' },
+      { t: 'Fold the first toe up over the centre and tuck it over the second sock.', o: 'quarter' },
+      { t: 'Fold the first cuff over the centre, then the second toe and cuff into the pocket.', o: 'envelope' }
+    ],
+    pro_tip: 'The finished square is perfect for shallow display drawers where flat, uniform blocks read as inventory.'
+  },
+  {
+    id: 'socks-trifold', garment: 'Socks', category: 'Socks',
+    technique: 'Tri-Fold Sock Stack', difficulty: 'Easy', time_sec: 8,
+    tags: ['Elastic-Safe', 'Quick', 'Stackable'], preserve: 'Elastic-Safe',
+    accessory: '16-Cell Fabric Divider', source: 'How to Fold Socks without Stretching Elastic - Texcyle',
+    shape: 'sock',
+    steps: [
+      { t: 'Pair the socks heel to heel and smooth the cuffs flat.', o: 'lay' },
+      { t: 'Fold the pair into thirds from the toe end.', o: 'hthird-b' },
+      { t: 'Fold the cuff third back over the middle to close the bundle.', o: 'hthird-t' },
+      { t: 'Stack the bundles three high inside one divider cell.', o: 'file' }
+    ],
+    pro_tip: 'Three folds is the maximum before the elastic takes a set crease; stop at three.'
+  },
+  {
+    id: 'socks-flat', garment: 'Socks', category: 'Socks',
+    technique: 'Flat Layered Stack', difficulty: 'Easy', time_sec: 5,
+    tags: ['Elastic-Safe', 'Speed (< 10s)', 'Simple'], preserve: 'Elastic-Safe',
+    accessory: 'Clear Acrylic Bins', source: '6 Ways to Fold Socks / Atoms Sock Guide',
+    shape: 'sock',
+    steps: [
+      { t: 'Match the pair and lay it flat with no overlap at the heel.', o: 'lay' },
+      { t: 'Fold the pair in half once, cuff to toe.', o: 'half-h' },
+      { t: 'Lay the bundle flat in a shallow bin, cuffs facing outward.', o: 'stack' }
+    ],
+    pro_tip: 'Flat stacking is the least elastic-stressful method available and the fastest to execute.'
+  },
+  {
+    id: 'socks-pocket', garment: 'Socks', category: 'Socks',
+    technique: 'Toe-Pocket Bundle', difficulty: 'Medium', time_sec: 14,
+    tags: ['Elastic-Safe', 'Self-Contained', 'Travel-Ready'], preserve: 'Elastic-Safe',
+    accessory: 'Luggage Packing Cubes', source: '6 Ways to Fold Socks / Atoms Sock Guide',
+    shape: 'sock',
+    steps: [
+      { t: 'Lay the pair flat and fold the toe section back on itself to create a pocket.', o: 'hthird-b' },
+      { t: 'Roll the pair from the cuff toward the toe pocket twice.', o: 'roll' },
+      { t: 'Tuck the roll into the toe pocket so the elastic never bears the load.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'The toe carries the tension here, which is the one place a sock is built to take it.'
+  },
+  {
+    id: 'socks-military', garment: 'Socks', category: 'Socks',
+    technique: 'Military Sock Roll', difficulty: 'Easy', time_sec: 12,
+    tags: ['Travel-Ready', 'Compact-Roll', 'Elastic-Stress'], preserve: 'Elastic-Stress',
+    accessory: 'Luggage Packing Cubes', source: '6 Ways to Fold Socks / Atoms Sock Guide',
+    shape: 'sock',
+    steps: [
+      { t: 'Lay the pair flat and fold the cuff down over the body once.', o: 'hthird-t' },
+      { t: 'Roll tightly from the toe toward the folded cuff.', o: 'roll' },
+      { t: 'Pull the cuff band over the finished roll to lock it.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'Fast and compact, but the cuff band is stretched on every wear cycle; keep it for travel only.'
+  },
+  {
+    id: 'boxer-briefs-konmari', garment: 'Boxer Briefs', category: 'Underwear',
+    technique: 'KonMari Drawer Method', difficulty: 'Easy', time_sec: 15,
+    tags: ['Space-Saving', 'Drawer-Optimized', 'Vertical-File'], preserve: 'Elastic-Safe',
+    accessory: '16-Cell / 24-Cell Fabric Drawer Organizer', source: "HOW TO FOLD MEN'S BOXER BRIEFS: 2 METHODS",
+    shape: 'briefs',
+    steps: [
+      { t: 'Lay the briefs flat with the crotch side facing up.', o: 'lay' },
+      { t: 'Fold the left side inward one third toward the centre line.', o: 'vthird-l' },
+      { t: 'Fold the right side over the left to form a long rectangle.', o: 'vthird-r' },
+      { t: 'Fold the bottom hem up one third, pleating the crotch corners inward as you go.', o: 'hthird-b' },
+      { t: 'Fold the top waistband down to create a self-standing rectangular package.', o: 'hthird-t' }
+    ],
+    pro_tip: 'When folded correctly the package stands upright on its own; if it flops, the pleats were skipped.'
+  }
+];
+/* ==========================================================================
+   Master catalogue - part 2 of 3 (underwear, pants, knitwear)
+   ========================================================================== */
+const TECHNIQUES_B = [
+  {
+    id: 'boxer-briefs-ranger', garment: 'Boxer Briefs', category: 'Underwear',
+    technique: 'Ranger Roll / Military Fold', difficulty: 'Medium', time_sec: 20,
+    tags: ['Travel-Ready', 'Compact-Roll', 'Non-Unraveling'], preserve: 'Elastic-Stress',
+    accessory: 'Luggage Packing Cubes / Travel Duffel', source: "HOW TO FOLD MEN'S BOXER BRIEFS: 2 METHODS",
+    shape: 'briefs',
+    steps: [
+      { t: 'Lay the briefs flat with the waistband closest to you.', o: 'lay' },
+      { t: 'Invert the elastic waistband, flipping the top 2.5 inches inside out.', o: 'envelope' },
+      { t: 'Fold the left third inward, then the right third over the centre.', o: 'vthirds' },
+      { t: 'Roll tightly from the leg openings up toward the waistband.', o: 'roll' },
+      { t: 'Pull the exposed inside-out waistband pouch over the whole roll to lock it.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'The locked pouch keeps the roll from unravelling inside tightly packed luggage.'
+  },
+  {
+    id: 'briefs-origami', garment: 'Underwear', category: 'Underwear',
+    technique: 'Origami Square Fold', difficulty: 'Medium', time_sec: 16,
+    tags: ['Ultra-Neat', 'Drawer-Optimized', 'Stackable'], preserve: 'Elastic-Safe',
+    accessory: 'Acrylic Shallow Drawer Trays', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'briefs',
+    steps: [
+      { t: 'Lay the briefs flat, back up, with the waistband at the top.', o: 'lay' },
+      { t: 'Fold both side seams into the vertical centre line.', o: 'half-v' },
+      { t: 'Fold the leg openings up so the garment becomes a square.', o: 'quad' },
+      { t: 'Tuck the waistband flap into the pocket created by the leg folds.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'The tuck replaces elastic tension entirely, so the waistband keeps its recovery for years.'
+  },
+  {
+    id: 'briefs-soft-roll', garment: 'Underwear', category: 'Underwear',
+    technique: 'Soft Compression Roll', difficulty: 'Easy', time_sec: 12,
+    tags: ['Travel-Ready', 'Elastic-Safe', 'Compact-Roll'], preserve: 'Elastic-Safe',
+    accessory: 'Luggage Packing Cubes', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'briefs',
+    steps: [
+      { t: 'Lay the briefs flat and fold both sides into the centre.', o: 'vthirds' },
+      { t: 'Roll loosely from the leg openings toward the waistband.', o: 'roll' },
+      { t: 'Leave the waistband as a flat band on the outside; do not invert it.', o: 'stack' }
+    ],
+    pro_tip: 'A loose roll keeps the travel benefit of the ranger roll without dragging the elastic through itself.'
+  },
+  {
+    id: 'bra-nest', garment: 'Bra', category: 'Underwear',
+    technique: 'Cup Nesting Stack', difficulty: 'Medium', time_sec: 20,
+    tags: ['Shape-Safe', 'Stackable', 'Drawer-Optimized'], preserve: 'Shape-Safe',
+    accessory: '16-Cell Fabric Divider', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'bra',
+    steps: [
+      { t: 'Fasten the hooks and lay the bra flat with both cups filled out.', o: 'lay' },
+      { t: 'Fold the wings back behind the cups, one over the other.', o: 'vthirds' },
+      { t: 'Nest each bra inside the cups of the one below, band to band.', o: 'nest' },
+      { t: 'Stand the nested column upright in a divider cell.', o: 'file' }
+    ],
+    pro_tip: 'Never fold one cup inside the other; that creases the underwire channel and flattens the cup over time.'
+  },
+  {
+    id: 'panties-envelope', garment: 'Panties', category: 'Underwear',
+    technique: 'Envelope Tuck', difficulty: 'Easy', time_sec: 10,
+    tags: ['Elastic-Safe', 'Ultra-Neat', 'Drawer-Optimized'], preserve: 'Elastic-Safe',
+    accessory: '24-Cell Fabric Divider', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'briefs',
+    steps: [
+      { t: 'Lay the pair flat and fold the sides into the centre line.', o: 'vthirds' },
+      { t: 'Fold the bottom third up over the middle.', o: 'hthird-b' },
+      { t: 'Fold the waistband down over the bundle to close the envelope.', o: 'hthird-t' },
+      { t: 'File the envelopes upright, one per cell.', o: 'file' }
+    ],
+    pro_tip: 'The waistband acts as the envelope flap, so no elastic is stretched to hold the shape.'
+  },
+  {
+    id: 'jeans-retail', garment: 'Jeans / Pants', category: 'Pants',
+    technique: 'Retail Jean Stack Fold', difficulty: 'Easy', time_sec: 15,
+    tags: ['Stackable', 'Wrinkle-Free', 'Retail-Standard'], preserve: 'Neutral',
+    accessory: 'Short-Hang Modular Shelves (Organized Living)', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'pants',
+    steps: [
+      { t: 'Button and zip the fly, align the legs flat and smooth the crotch point.', o: 'lay' },
+      { t: 'Tuck the protruding crotch triangle inward to form a straight vertical edge.', o: 'vthird-l' },
+      { t: 'Fold the leg hem up approximately 4 to 6 inches.', o: 'hthird-b' },
+      { t: 'Fold the leg column in half upward, stopping just below the waistband.', o: 'half-h' },
+      { t: 'Fold the top waistband section back over to form a clean display edge.', o: 'hthird-t' }
+    ],
+    pro_tip: 'Tucking the crotch point is what creates perfectly rectangular stacks that do not lean or slide.'
+  },
+  {
+    id: 'pants-waistband-stuff', garment: 'Pants', category: 'Pants',
+    technique: 'Waistband Stuff Fold', difficulty: 'Medium', time_sec: 18,
+    tags: ['Compact-Roll', 'Travel-Ready', 'Pocket-Lock'], preserve: 'Neutral',
+    accessory: 'Deep Drawers / Luggage', source: 'Almost NOBODY knows these 4 Pant Folding Tricks',
+    shape: 'pants',
+    steps: [
+      { t: 'Lay the pants lengthwise and fold the legs over each other.', o: 'half-v' },
+      { t: 'Fold the lower ankles up one third.', o: 'hthird-b' },
+      { t: 'Fold the upper waistband section down over the fold.', o: 'hthird-t' },
+      { t: 'Stuff the lower leg extension securely into the top waistband opening.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'Locks the pants into a self-contained unit that will not unfold when handled or packed.'
+  },
+  {
+    id: 'pants-hanger', garment: 'Trousers', category: 'Pants',
+    technique: 'Folded Trouser Hanger', difficulty: 'Easy', time_sec: 20,
+    tags: ['Wrinkle-Free', 'Hanging', 'Formal'], preserve: 'Neutral',
+    accessory: 'Velvet Hangers / Double Rod', source: 'Closet Design Guide - Organized Living',
+    shape: 'pants',
+    steps: [
+      { t: 'Press the trousers and align the side seams exactly.', o: 'lay' },
+      { t: 'Fold the legs in half lengthwise so the crease is centred.', o: 'half-v' },
+      { t: 'Drape over the hanger bar with the waistband at the hook end.', o: 'hang' },
+      { t: 'Fold the hem end back over the bar and clip it level.', o: 'hthird-b' }
+    ],
+    pro_tip: 'Hang trousers from the hem, not the waistband: the weight then pulls the crease straight instead of setting it.'
+  },
+  {
+    id: 'jogger-cuff', garment: 'Joggers', category: 'Pants',
+    technique: 'Jogger Cuff Tuck', difficulty: 'Easy', time_sec: 12,
+    tags: ['Compact', 'Drawer-Optimized', 'Quick'], preserve: 'Elastic-Safe',
+    accessory: 'Deep Drawers / Acrylic Bins', source: 'Almost NOBODY knows these 4 Pant Folding Tricks',
+    shape: 'pants',
+    steps: [
+      { t: 'Lay the joggers flat and fold the legs together.', o: 'half-v' },
+      { t: 'Fold the waistband down one third.', o: 'hthird-t' },
+      { t: 'Fold the cuffed ankles up over the waistband.', o: 'hthird-b' },
+      { t: 'Tuck the waistband edge into the cuff band to lock the bundle.', o: 'pocket-tuck' }
+    ],
+    pro_tip: 'Cuff bands are the only elastic on joggers, so use the cuff as the lock instead of stretching the waist.'
+  },
+  {
+    id: 'shorts-quarter', garment: 'Shorts', category: 'Pants',
+    technique: 'Quarter Fold', difficulty: 'Easy', time_sec: 8,
+    tags: ['Speed (< 10s)', 'Stackable', 'Drawer-Optimized'], preserve: 'Neutral',
+    accessory: 'Deep Drawers with Acrylic Dividers', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'pants', shapeOpts: { short: true },
+    steps: [
+      { t: 'Lay the shorts flat and smooth the waistband.', o: 'lay' },
+      { t: 'Fold in half lengthwise.', o: 'half-v' },
+      { t: 'Fold in half again across the leg.', o: 'half-h' },
+      { t: 'Fold the hem up to the waistband to create a rigid square.', o: 'quarter' }
+    ],
+    pro_tip: 'Shorts take four folds maximum; past that the waistband edge starts to bow.'
+  },
+  {
+    id: 'sweater-retail', garment: 'Sweater', category: 'Knitwear',
+    technique: 'Retail Sweater Fold', difficulty: 'Easy', time_sec: 20,
+    tags: ['Stackable', 'Knit-Safe', 'Retail-Standard'], preserve: 'Knit-Safe',
+    accessory: 'Closet Shelves / Acrylic Dividers', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'sweater',
+    steps: [
+      { t: 'Lay the sweater face down with the neck facing away from you.', o: 'lay' },
+      { t: 'Fold one sleeve and side inward one third across the back.', o: 'vthird-l' },
+      { t: 'Fold the opposite sleeve and side inward one third.', o: 'vthird-r' },
+      { t: 'Fold the bottom hem up in half or thirds to create a clean rectangular package.', o: 'half-h' }
+    ],
+    pro_tip: 'Never hang heavy knit sweaters; hanging causes shoulder bumps and stretches the neckline out of shape.'
+  },
+  {
+    id: 'knit-file', garment: 'Knit Sweater', category: 'Knitwear',
+    technique: 'KonMari Knit File Fold', difficulty: 'Medium', time_sec: 25,
+    tags: ['Knit-Safe', 'Vertical-File', 'Space-Saving'], preserve: 'Knit-Safe',
+    accessory: 'Short-Hang Modular Shelving', source: 'The Right Way to Fold Your Clothes',
+    shape: 'sweater',
+    steps: [
+      { t: 'Lay the knit face down and gently reshape the body to its true width.', o: 'lay' },
+      { t: 'Fold sleeves back along the body, never across the chest.', o: 'sleeve-x' },
+      { t: 'Fold the sides in thirds to build a column narrower than the shelf height.', o: 'vthirds' },
+      { t: 'Fold the hem up in thirds and stand the knit on edge.', o: 'file' }
+    ],
+    pro_tip: 'Standing knits on edge spreads their weight over the whole fold instead of one compressed line.'
+  },
+  {
+    id: 'knit-shelf', garment: 'Wool Sweater', category: 'Knitwear',
+    technique: 'Acid-Free Shelf Stack', difficulty: 'Easy', time_sec: 30,
+    tags: ['Knit-Safe', 'Archival', 'Stackable'], preserve: 'Knit-Safe',
+    accessory: 'Acid-Free Tissue / 5-Shelf Modular Unit', source: 'Closet Design Guide - Organized Living',
+    shape: 'sweater',
+    steps: [
+      { t: 'Fold the sweater with the retail method, then insert acid-free tissue in the shoulder line.', o: 'vthirds' },
+      { t: 'Place the folded knit onto a shelf with no more than three in a stack.', o: 'stack' },
+      { t: 'Restack each season and rotate the bottom item to the top.', o: 'half-h' }
+    ],
+    pro_tip: 'Three high is the limit: the bottom knit in a taller stack carries the weight of everything above it.'
+  },
+  {
+    id: 'cardigan', garment: 'Cardigan', category: 'Knitwear',
+    technique: 'Button-Safe Cardigan Fold', difficulty: 'Medium', time_sec: 22,
+    tags: ['Knit-Safe', 'Shape-Safe', 'Stackable'], preserve: 'Knit-Safe',
+    accessory: 'Closet Shelves / Acrylic Divider', source: 'Folding 101 // How to Fold like a Retail Store',
+    shape: 'cardigan',
+    steps: [
+      { t: 'Button the cardigan, lay it face down and flatten the placket.', o: 'lay' },
+      { t: 'Fold each sleeve back along the body so no sleeve crosses the buttons.', o: 'sleeve-x' },
+      { t: 'Fold the sides in toward the closed placket.', o: 'vthirds' },
+      { t: 'Fold the hem up in half so the button band faces outward.', o: 'half-h' }
+    ],
+    pro_tip: 'Buttoning before folding keeps the placket from twisting, which is what pulls the buttonholes out of alignment.'
+  }
+];
+/* ==========================================================================
+   Master catalogue - part 3 of 3 (outerwear, bedding, accessories, active, lounge)
+   ========================================================================== */
+const TECHNIQUES_C = [
+  {
+    id: 'hoodies-hood-tuck', garment: 'Hoodie', category: 'Outerwear',
+    technique: 'Hood Tuck Method', difficulty: 'Easy', time_sec: 22,
+    tags: ['Self-Contained', 'Stackable', 'Bulky-Items'], preserve: 'Neutral',
+    accessory: 'Deep Closet Bins / Heavy Storage Shelves', source: 'The Right Way to Fold Your Clothes',
+    shape: 'hoodie',
+    steps: [
+      { t: 'Lay the hoodie flat, face up, hood spread behind the neck.', o: 'lay' },
+      { t: 'Fold the sleeves across the centre in an X shape.', o: 'sleeve-x' },
+      { t: 'Fold the left and right body sides inward about 2 inches.', o: 'vthirds' },
+      { t: 'Fold or roll the body upward from the bottom hem toward the neck.', o: 'roll' },
+      { t: 'Tuck the folded body bundle neatly into its own hood.', o: 'hood-tuck' }
+    ],
+    pro_tip: 'Tucking into the hood turns a bulky hoodie into a uniform, stackable block with no loose sleeve flaps.'
+  },
+  {
+    id: 'hoodie-compress', garment: 'Hoodie', category: 'Outerwear',
+    technique: 'Shelf Compression Bundle', difficulty: 'Medium', time_sec: 28,
+    tags: ['Bulky-Items', 'Space-Saving', 'Stackable'], preserve: 'Neutral',
+    accessory: 'Deep Closet Bins', source: 'The Ultimate Guide to Seasonal Wardrobe Rotation',
+    shape: 'hoodie',
+    steps: [
+      { t: 'Zip the hoodie fully and lay it face down with the hood folded flat.', o: 'lay' },
+      { t: 'Fold both sleeves across the back.', o: 'sleeve-x' },
+      { t: 'Fold the sides in to the width of the storage bin.', o: 'vthirds' },
+      { t: 'Compress the body into thirds and press the air out from the hem upward.', o: 'compress' }
+    ],
+    pro_tip: 'Pressing air out before the final fold removes roughly a third of the bulk without stressing the fabric.'
+  },
+  {
+    id: 'jacket-trifold', garment: 'Jacket', category: 'Outerwear',
+    technique: 'Zipper-Safe Tri-Fold', difficulty: 'Medium', time_sec: 25,
+    tags: ['Shape-Safe', 'Travel-Ready', 'Formal'], preserve: 'Neutral',
+    accessory: 'Luggage Packing Cubes / Wide Hangers', source: 'The Right Way to Fold Your Clothes',
+    shape: 'jacket',
+    steps: [
+      { t: 'Close the zipper and lay the jacket face down, lining smoothed flat.', o: 'lay' },
+      { t: 'Fold the sleeves back so the cuffs sit on the shoulder blades.', o: 'sleeve-x' },
+      { t: 'Fold the left third across the centre, then the right third over it.', o: 'vthirds' },
+      { t: 'Fold the hem up in half so the collar sits on top without a crease.', o: 'half-h' }
+    ],
+    pro_tip: 'A closed zipper holds the front panel rigid, so the fold line lands on the back panel where creases are invisible.'
+  },
+  {
+    id: 'coat-vacuum', garment: 'Winter Coat', category: 'Outerwear',
+    technique: 'Vacuum Bag Prep Fold', difficulty: 'Medium', time_sec: 40,
+    tags: ['Off-Season', 'Compression', 'Moth-Safe'], preserve: 'Neutral',
+    accessory: 'Vacuum Bags & Under-Bed Bins', source: 'The Ultimate Guide to Seasonal Wardrobe Rotation',
+    shape: 'coat',
+    steps: [
+      { t: 'Empty every pocket, brush the coat down and check the seams for wear.', o: 'lay' },
+      { t: 'Fold the sleeves back along the body and button the front closed.', o: 'sleeve-x' },
+      { t: 'Fold the coat in thirds so the collar is protected in the centre.', o: 'vthirds' },
+      { t: 'Slide into the vacuum bag and compress only to the point of firmness.', o: 'compress' }
+    ],
+    pro_tip: 'Compress to firm, never rock-hard: permanently crushed down clusters cannot be lofted back.'
+  },
+  {
+    id: 'fitted-sheet-pocket', garment: 'Fitted Sheet', category: 'Bedding',
+    technique: '1-Minute Simplified Pocket Fold', difficulty: 'Medium', time_sec: 45,
+    tags: ['Compact-Storage', 'Pocket-Lock', 'Linen-Closet'], preserve: 'Neutral',
+    accessory: 'Pillowcase Storage Sleeves / High Closet Shelves', source: 'Easy Fitted Sheet Hack in Under 1 Minute',
+    shape: 'sheet',
+    steps: [
+      { t: 'Lay the sheet flat, flip the bottom corners inside-out and tuck them into the top matching corners.', o: 'lay' },
+      { t: 'Fold the sheet lengthwise into fourths to create a long rectangular strip.', o: 'vthirds' },
+      { t: 'Fold the top third down to form the top envelope pocket.', o: 'hthird-t' },
+      { t: 'Fold the bottom third up and tuck it securely inside the top envelope pocket.', o: 'envelope' }
+    ],
+    pro_tip: 'Nesting the elastic corners inside each other is what conquers the bulkiest part of the sheet.'
+  },
+  {
+    id: 'sheet-set-pillowcase', garment: 'Bedding Set', category: 'Bedding',
+    technique: 'Pillowcase Envelope Set', difficulty: 'Easy', time_sec: 60,
+    tags: ['Linen-Closet', 'Compact-Storage', 'Set-Pack'], preserve: 'Neutral',
+    accessory: 'Pillowcase Storage Sleeves', source: 'Closet Organization Ideas That Work in Real South African Bedrooms',
+    shape: 'duvet',
+    steps: [
+      { t: 'Fold the flat and fitted sheets into matching flat rectangles.', o: 'vthirds' },
+      { t: 'Stack the folded sheets together with the folded edges aligned.', o: 'stack' },
+      { t: 'Fold the set once more to the exact width of the pillowcase.', o: 'half-h' },
+      { t: 'Slide the bundle into the matching pillowcase and fold the open end under.', o: 'pillowcase' }
+    ],
+    pro_tip: 'One pillowcase holds one complete set, so you can pull a whole bed change without opening a cupboard.'
+  },
+  {
+    id: 'duvet-burrito', garment: 'Duvet Cover', category: 'Bedding',
+    technique: 'Burrito Roll', difficulty: 'Advanced', time_sec: 90,
+    tags: ['Compact-Storage', 'Set-Pack', 'Linen-Closet'], preserve: 'Neutral',
+    accessory: 'High Closet Shelves / Under-Bed Bins', source: 'Closet Organization Ideas That Work in Real South African Bedrooms',
+    shape: 'duvet',
+    steps: [
+      { t: 'Lay the duvet cover flat, inside out, and lay the duvet evenly on top.', o: 'lay' },
+      { t: 'Roll both layers from the foot end toward the opening, like a burrito.', o: 'roll' },
+      { t: 'Reach into the opening and pull the cover corners through, turning it right side out.', o: 'envelope' },
+      { t: 'Button the closure and fold the finished duvet into a shelf-width stack.', o: 'compress' }
+    ],
+    pro_tip: 'Rolling from the foot end keeps the duvet corners captured, so the cover turns out already filled.'
+  },
+  {
+    id: 'towel-thirds', garment: 'Towel', category: 'Bedding',
+    technique: 'Hotel Thirds Fold', difficulty: 'Easy', time_sec: 12,
+    tags: ['Stackable', 'Quick', 'Linen-Closet'], preserve: 'Neutral',
+    accessory: 'High Closet Shelves', source: 'Closet Organization Ideas That Work in Real South African Bedrooms',
+    shape: 'towel',
+    steps: [
+      { t: 'Fold the towel in half lengthwise, selvedge edges together.', o: 'half-v' },
+      { t: 'Fold in thirds from one end so the bundle is shelf-depth.', o: 'vthirds' },
+      { t: 'Fold the banded end over the bundle so the stripe faces out.', o: 'hthird-t' },
+      { t: 'Stack no more than four high with the folded edge forward.', o: 'stack' }
+    ],
+    pro_tip: 'Folding the banded end last puts the decorative stripe on the shelf face without any extra handling.'
+  },
+  {
+    id: 'tie-roll', garment: 'Tie', category: 'Accessories',
+    technique: 'Loose Coil Roll', difficulty: 'Medium', time_sec: 18,
+    tags: ['Shape-Safe', 'Travel-Ready', 'Drawer-Optimized'], preserve: 'Shape-Safe',
+    accessory: 'Acrylic Shallow Drawer Trays', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'tie',
+    steps: [
+      { t: 'Lay the tie flat and roll it loosely from the narrow end.', o: 'lay' },
+      { t: 'Keep the roll wide enough that the silk never creases at a sharp angle.', o: 'coil' },
+      { t: 'Sit the roll in a shallow tray so the wide end stays on the outside.', o: 'file' }
+    ],
+    pro_tip: 'Silk takes a permanent set from a sharp fold in about a season; a loose coil keeps the drape.'
+  },
+  {
+    id: 'scarf-file', garment: 'Scarf', category: 'Accessories',
+    technique: 'Hanger File Fold', difficulty: 'Easy', time_sec: 15,
+    tags: ['Space-Saving', 'Visible', 'Quick'], preserve: 'Neutral',
+    accessory: 'Velvet Hangers / S-Hooks', source: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method",
+    shape: 'scarf',
+    steps: [
+      { t: 'Fold the scarf in half lengthwise so the ends align.', o: 'half-v' },
+      { t: 'Fold in half again, trapping the fringe inside the fold.', o: 'half-h' },
+      { t: 'Loop the fold over a hanger arm so the scarf hangs free.', o: 'hang' }
+    ],
+    pro_tip: 'Hanging scarves by their fold keeps the fringe from tangling, which is what usually shortens a scarf rewear.'
+  },
+  {
+    id: 'belt-coil', garment: 'Belt', category: 'Accessories',
+    technique: 'Spiral Coil', difficulty: 'Easy', time_sec: 10,
+    tags: ['Shape-Safe', 'Drawer-Optimized', 'Quick'], preserve: 'Shape-Safe',
+    accessory: 'Acrylic Shallow Drawer Trays', source: 'Best Ideas and Inspiration for Organizing Your Small Closet',
+    shape: 'belt',
+    steps: [
+      { t: 'Buckle the belt and lay it flat so the curve is relaxed.', o: 'lay' },
+      { t: 'Coil the belt from the buckle end, following its natural curve.', o: 'coil' },
+      { t: 'Tuck the tail end under the coils so the buckle sits on top.', o: 'nest' }
+    ],
+    pro_tip: 'Coil with the natural curve, never against it: leather takes a memory from a forced reverse bend.'
+  },
+  {
+    id: 'gym-bundle', garment: 'Gym Kit', category: 'Activewear',
+    technique: 'Kit Cube Bundle', difficulty: 'Medium', time_sec: 30,
+    tags: ['Travel-Ready', 'Self-Contained', 'Quick'], preserve: 'Neutral',
+    accessory: 'Luggage Packing Cubes', source: 'The Ultimate Guide to Seasonal Wardrobe Rotation',
+    shape: 'gymkit',
+    steps: [
+      { t: 'Lay the tee flat and fold it into a stable rectangle.', o: 'vthirds' },
+      { t: 'Fold the shorts into a matching rectangle.', o: 'half-h' },
+      { t: 'Stack the shorts on the tee with the waistband at the open edge.', o: 'stack' },
+      { t: 'Roll the stack into a bundle and tuck the ends under.', o: 'roll' }
+    ],
+    pro_tip: 'One cube per session stops the gym bag from becoming a pile you have to unpack every time.'
+  },
+  {
+    id: 'pajama-cube', garment: 'Pajama Set', category: 'Loungewear',
+    technique: 'Set Cube Fold', difficulty: 'Easy', time_sec: 25,
+    tags: ['Set-Pack', 'Drawer-Optimized', 'Stackable'], preserve: 'Neutral',
+    accessory: '16-Cell Fabric Divider / Drawer Cubes', source: 'The Right Way to Fold Your Clothes',
+    shape: 'pajama',
+    steps: [
+      { t: 'Fold the top into thirds so the pattern faces inward.', o: 'vthirds' },
+      { t: 'Fold the bottoms into a rectangle the same width as the top.', o: 'half-h' },
+      { t: 'Stack the bottoms on the top and fold the set in half.', o: 'stack' },
+      { t: 'Stand the set on edge in a cube so both pieces stay together.', o: 'file' }
+    ],
+    pro_tip: 'Keeping the set as one bundle is the difference between a matched pair and a drawer full of orphans.'
+  }
+];
+/* ==========================================================================
+   State, registry and directory view
+   ========================================================================== */
+const TECHNIQUES = TECHNIQUES_A.concat(TECHNIQUES_B, TECHNIQUES_C);
+const CATEGORIES = ['Shirts', 'Socks', 'Underwear', 'Pants', 'Knitwear', 'Outerwear', 'Bedding', 'Accessories', 'Activewear', 'Loungewear'];
+const DIFFICULTIES = ['Easy', 'Medium', 'Advanced'];
+
+const PRESERVE = {
+  'Elastic-Safe': { cls: 'lime', note: 'Elastane keeps its recovery: no cuff inversion, no band stretching.' },
+  'Elastic-Stress': { cls: 'amber', note: 'Loads the elastic band on every cycle. Correct for travel, wrong for daily storage.' },
+  'Print-Safe': { cls: 'violet', note: 'The graphic stays face-down through the first folds, so no crease crosses the print.' },
+  'Knit-Safe': { cls: 'cyan', note: 'Weight rides on the fold line instead of the shoulder, so no bumps or stretched necks.' },
+  'Shape-Safe': { cls: 'magenta', note: 'Preserves garment structure - cup shape, leather curve, collar roll.' },
+  'Neutral': { cls: '', note: 'No specific preservation constraint applies to this method.' }
+};
+
+const AppState = {
+  activeTab: 'directory',
+  searchQuery: '',
+  filters: { category: 'all', difficulty: 'all', tag: 'all' },
+  activeItem: null,
+  visualizerStep: 0,
+  autoplay: false,
+  calculator: {
+    w: 60, d: 40, h: 15,
+    garments: { tshirts: 6, socks: 12, underwear: 10, jeans: 2, sweaters: 1 }
+  },
+  rotation: { currentSeason: 'Summer', containers: [] }
+};
+
+/* ---- helpers ----------------------------------------------------------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const fmt = (n, d) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+const byId = (id) => TECHNIQUES.filter(function (t) { return t.id === id; })[0] || null;
+const chipClass = (cls) => 'chip' + (cls ? ' chip--' + cls : '');
+
+function tagChips(tags) {
+  return (tags || []).map(function (t) {
+    return '<span class="chip">' + esc(t) + '</span>';
+  }).join('');
+}
+
+function preservationChip(p) {
+  const meta = PRESERVE[p] || PRESERVE.Neutral;
+  return '<span class="' + chipClass(meta.cls) + '">' + esc(p) + '</span>';
+}
+
+const ALL_TAGS = (function () {
+  const set = {};
+  TECHNIQUES.forEach(function (t) { (t.tags || []).forEach(function (x) { set[x] = (set[x] || 0) + 1; }); });
+  return Object.keys(set).sort();
+})();
+
+function filteredTechniques() {
+  const q = AppState.searchQuery.trim().toLowerCase();
+  return TECHNIQUES.filter(function (t) {
+    if (AppState.filters.category !== 'all' && t.category !== AppState.filters.category) return false;
+    if (AppState.filters.difficulty !== 'all' && t.difficulty !== AppState.filters.difficulty) return false;
+    if (AppState.filters.tag !== 'all' && (t.tags || []).indexOf(AppState.filters.tag) === -1) return false;
+    if (!q) return true;
+    const hay = [t.garment, t.technique, t.category, t.accessory, t.source, (t.tags || []).join(' '), (t.steps || []).map(function (s) { return s.t; }).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) > -1;
+  });
+}
+
+/* ---- directory --------------------------------------------------------- */
+function cardHTML(t, i) {
+  return '<button class="card" data-action="open" data-id="' + esc(t.id) + '" aria-label="Open ' + esc(t.technique) + '">' +
+    '<div class="card__art">' + cardArt(t, i) + '</div>' +
+    '<div class="card__body">' +
+      '<div class="card__kicker"><span class="card__cat">' + esc(t.category) + '</span><span class="card__time">' + t.time_sec + 's</span></div>' +
+      '<div class="card__title">' + esc(t.technique) + '</div>' +
+      '<div class="card__garment">' + esc(t.garment) + ' &middot; ' + esc(t.difficulty) + '</div>' +
+      '<div class="card__tags">' + tagChips(t.tags.slice(0, 3)) + '</div>' +
+      '<div class="card__foot"><span class="card__cue">View method &rarr;</span>' + preservationChip(t.preserve) + '</div>' +
+    '</div>' +
+  '</button>';
+}
+
+function renderDirectory() {
+  const list = filteredTechniques();
+  const sel = function (name, opts, val) {
+    return '<div class="field field--select"><select class="select" data-filter="' + name + '" aria-label="' + name + '">' +
+      opts.map(function (o) {
+        return '<option value="' + esc(o.v) + '"' + (o.v === val ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+      }).join('') + '</select></div>';
+  };
+  const cats = [{ v: 'all', label: 'All categories' }].concat(CATEGORIES.map(function (c) { return { v: c, label: c }; }));
+  const diffs = [{ v: 'all', label: 'All difficulties' }].concat(DIFFICULTIES.map(function (c) { return { v: c, label: c }; }));
+  const tags = [{ v: 'all', label: 'All tags' }].concat(ALL_TAGS.map(function (c) { return { v: c, label: c }; }));
+
+  return '<section class="view" id="directory-view">' +
+    '<header class="view__head">' +
+      '<div class="eyebrow">Module 01 / Garment &amp; Fold Directory</div>' +
+      '<h1 class="view__title">Every fold, <em>indexed</em>.</h1>' +
+      '<p class="view__lede">Forty-one source-grounded techniques across ten garment classes. Filter by category, difficulty or preservation tag, then open a method to inspect its fold sequence step by step.</p>' +
+    '</header>' +
+    '<div class="controls">' +
+      '<div class="field search-wrap">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+        '<input class="input search" id="search" type="search" placeholder="Search technique, garment, accessory..." value="' + esc(AppState.searchQuery) + '" autocomplete="off" aria-label="Search techniques" />' +
+      '</div>' +
+      '<div class="filter-row">' + sel('category', cats, AppState.filters.category) + sel('difficulty', diffs, AppState.filters.difficulty) + sel('tag', tags, AppState.filters.tag) + '</div>' +
+      '<span class="badge-count" id="dir-count"><b>' + list.length + '</b> / ' + TECHNIQUES.length + ' methods</span>' +
+    '</div>' +
+    '<div style="height:18px"></div>' +
+    '<div id="dir-results">' + directoryResults() + '</div>' +
+  '</section>';
+}
+
+function directoryResults() {
+  const list = filteredTechniques();
+  return list.length ? '<div class="grid grid--cards">' + list.map(cardHTML).join('') + '</div>'
+    : '<div class="empty">NO METHODS MATCH THAT QUERY. TRY CLEARING A FILTER.</div>';
+}
+
+/* ---- detail modal ------------------------------------------------------ */
+let lastFocused = null;
+
+function openTechnique(id) {
+  const t = byId(id);
+  if (!t) return;
+  AppState.activeItem = id;
+  AppState.visualizerStep = 0;
+  lastFocused = document.activeElement;
+  const steps = t.steps.map(function (s, i) {
+    return '<li>' + esc(s.t) + '</li>';
+  }).join('');
+  const preserve = PRESERVE[t.preserve] || PRESERVE.Neutral;
+
+  const html = '<div class="modal-scrim" data-action="scrim">' +
+    '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">' +
+      '<div class="modal__bar">' +
+        '<span class="modal__crumb">Directory / <b>' + esc(t.category) + '</b> / ' + esc(t.id) + '</span>' +
+        '<button class="btn btn--icon btn--ghost" data-action="close-modal" aria-label="Close dialog">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="modal__body">' +
+        '<div class="modal__head">' +
+          '<div class="modal__chips"><span class="chip chip--cyan">' + esc(t.difficulty) + '</span><span class="chip">' + t.time_sec + ' sec</span>' + preservationChip(t.preserve) + '</div>' +
+          '<h2 class="modal__title" id="m-title">' + esc(t.technique) + '</h2>' +
+          '<p class="modal__sub">' + esc(t.garment) + ' &middot; ' + esc(t.category) + '</p>' +
+          '<div class="modal__meta">' + tagChips(t.tags) + '</div>' +
+        '</div>' +
+        '<div class="modal__split">' +
+          '<div>' +
+            '<div class="figure-frame">' + diagram(t, 0, { scale: true, plateLabel: 'FIG. ' + t.id.toUpperCase() }) + '</div>' +
+            '<div class="figure-cap"><span>Step 01 / ' + t.steps.length + '</span><span>' + esc(t.source) + '</span></div>' +
+            '<div style="height:14px"></div>' +
+            '<div class="callout callout--' + (preserve.cls === 'lime' ? 'lime' : preserve.cls === 'magenta' ? 'magenta' : '') + '">' +
+              '<span class="callout__label">Preservation &middot; ' + esc(t.preserve) + '</span>' + esc(preserve.note) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<ol class="steps">' + steps + '</ol>' +
+            '<div style="height:12px"></div>' +
+            '<div class="callout callout--lime"><span class="callout__label">Pro tip</span>' + esc(t.pro_tip) + '</div>' +
+            '<div style="height:12px"></div>' +
+            '<div class="panel__note" style="letter-spacing:.16em">ACCESSORY MATCH</div>' +
+            '<p style="font-size:13.5px;color:var(--text);margin:6px 0 14px">' + esc(t.accessory) + '</p>' +
+            '<div class="panel__note" style="letter-spacing:.16em">SOURCE</div>' +
+            '<p style="font-size:12.5px;color:var(--muted);margin:6px 0 18px">' + esc(t.source) + '</p>' +
+            '<button class="btn btn--primary" data-action="visualize" data-id="' + esc(t.id) + '">Launch in interactive visualizer' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+
+  $('#modal-root').innerHTML = html;
+  document.body.style.overflow = 'hidden';
+  const closeBtn = $('[data-action="close-modal"]');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeModal() {
+  $('#modal-root').innerHTML = '';
+  document.body.style.overflow = '';
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+/* ==========================================================================
+   Views: visualizer, geometry engine, accessories, rotation
+   ========================================================================== */
+
+/* ---- 02 visualizer ----------------------------------------------------- */
+let autoTimer = null;
+
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  AppState.autoplay = false;
+  const btn = $('[data-action="auto"]');
+  if (btn) { btn.classList.remove('btn--primary'); btn.innerHTML = 'Auto-play'; }
+}
+
+function startAuto() {
+  stopAuto();
+  AppState.autoplay = true;
+  const btn = $('[data-action="auto"]');
+  if (btn) { btn.classList.add('btn--primary'); btn.innerHTML = 'Pause'; }
+  autoTimer = setInterval(function () {
+    const t = byId(AppState.activeItem) || TECHNIQUES[0];
+    if (AppState.visualizerStep >= t.steps.length - 1) { stopAuto(); return; }
+    AppState.visualizerStep += 1;
+    render();
+  }, 2300);
+}
+
+function renderVisualizer() {
+  const t = byId(AppState.activeItem) || TECHNIQUES[0];
+  AppState.activeItem = t.id;
+  const total = t.steps.length;
+  const idx = clamp(AppState.visualizerStep, 0, total - 1);
+  const step = t.steps[idx];
+  const preserve = PRESERVE[t.preserve] || PRESERVE.Neutral;
+  const pct = ((idx + 1) / total) * 100;
+
+  const options = CATEGORIES.map(function (c) {
+    const items = TECHNIQUES.filter(function (x) { return x.category === c; });
+    return '<optgroup label="' + esc(c) + '">' + items.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.technique) + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
+
+  const steplist = t.steps.map(function (s, i) {
+    return '<li data-action="goto" data-i="' + i + '" aria-current="' + (i === idx ? 'true' : 'false') + '">' +
+      '<span class="idx">' + String(i + 1).padStart(2, '0') + '</span><span>' + esc(s.t) + '</span></li>';
+  }).join('');
+
+  return '<section class="view" id="visualizer-view">' +
+    '<header class="view__head">' +
+      '<div class="eyebrow">Module 02 / Step-by-step visualizer</div>' +
+      '<h1 class="view__title">Watch the <em>fold</em> form.</h1>' +
+      '<p class="view__lede">Each plate is drawn to the same 200-unit scale: crease lines in cyan, travel direction in magenta, callouts in lime. Step through the sequence or let it play.</p>' +
+    '</header>' +
+
+    '<div class="controls" style="margin-bottom:16px">' +
+      '<span class="panel__note">TECHNIQUE</span>' +
+      '<div class="field field--select" style="flex:1 1 260px"><select class="select" data-action="pick-tech" aria-label="Choose technique" style="width:100%">' + options + '</select></div>' +
+      preservationChip(t.preserve) +
+      '<span class="chip chip--cyan">' + esc(t.difficulty) + '</span>' +
+      '<span class="chip">' + t.time_sec + ' sec</span>' +
+    '</div>' +
+
+    '<div class="viz">' +
+      '<div>' +
+        '<div class="viz__stage">' + diagram(t, idx, { scale: true, plateLabel: 'STEP ' + String(idx + 1).padStart(2, '0') + ' / ' + total }) + '</div>' +
+        '<div class="viz__toolbar">' +
+          '<button class="btn" data-action="prev"' + (idx === 0 ? ' disabled' : '') + '>Prev</button>' +
+          '<button class="btn btn--primary" data-action="next"' + (idx === total - 1 ? ' disabled' : '') + '>Next step</button>' +
+          '<button class="btn" data-action="auto">Auto-play</button>' +
+          '<div class="viz__progress"><i style="width:' + pct + '%"></i></div>' +
+          '<span class="viz__counter">' + String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + '</span>' +
+        '</div>' +
+        '<div style="height:14px"></div>' +
+        '<div class="figure-cap"><span>FIG. ' + esc(t.id.toUpperCase()) + '</span><span>' + esc(t.source) + '</span></div>' +
+      '</div>' +
+
+      '<div class="viz__side">' +
+        '<div class="panel">' +
+          '<div class="panel__head"><span class="panel__title"><b>Sequence</b> / ' + total + ' steps</span><span class="panel__note">' + esc(t.category) + '</span></div>' +
+          '<ol class="viz__steplist" role="list">' + steplist + '</ol>' +
+        '</div>' +
+        '<div class="callout' + (preserve.cls === 'lime' ? ' callout--lime' : preserve.cls === 'magenta' ? ' callout--magenta' : '') + '">' +
+          '<span class="callout__label">Preservation &middot; ' + esc(t.preserve) + '</span>' + esc(preserve.note) + '</div>' +
+        '<div class="panel">' +
+          '<div class="panel__title" style="margin-bottom:10px"><b>Step</b> ' + String(idx + 1).padStart(2, '0') + '</div>' +
+          '<p style="font-size:13.5px;color:#cdd7e6">' + esc(step.t) + '</p>' +
+          '<hr class="hr" />' +
+          '<div class="panel__note" style="letter-spacing:.16em">PRO TIP</div>' +
+          '<p style="font-size:12.5px;color:var(--muted);margin-top:6px">' + esc(t.pro_tip) + '</p>' +
+          '<hr class="hr" />' +
+          '<div class="panel__note" style="letter-spacing:.16em">ACCESSORY</div>' +
+          '<p style="font-size:12.5px;color:var(--text);margin-top:6px">' + esc(t.accessory) + '</p>' +
+          '<div style="height:12px"></div>' +
+          '<button class="btn btn--sm btn--ghost" data-action="open" data-id="' + esc(t.id) + '">Full method sheet</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+
+/* ---- 03 geometry ------------------------------------------------------- */
+const UNITS = [
+  { id: 'tshirts', name: 'T-Shirt', note: 'vertical file', w: 15, d: 12, h: 8, v: 1440, color: 'var(--cyan)' },
+  { id: 'socks', name: 'Sock pair', note: 'KonMari block', w: 8, d: 8, h: 6, v: 384, color: 'var(--lime)' },
+  { id: 'underwear', name: 'Boxer brief', note: 'folded packet', w: 10, d: 10, h: 5, v: 500, color: 'var(--magenta)' },
+  { id: 'jeans', name: 'Jeans stack', note: 'retail fold', w: 30, d: 20, h: 6, v: 3600, color: 'var(--violet)' },
+  { id: 'sweaters', name: 'Sweater', note: 'shelf stack', w: 30, d: 25, h: 10, v: 7500, color: 'var(--amber)' }
+];
+
+function computeLayout() {
+  const c = AppState.calculator;
+  const W = Math.max(1, c.w), D = Math.max(1, c.d), H = Math.max(1, c.h);
+  const V = W * D * H;
+  const usable = V * 0.85;
+  let used = 0;
+  let usedArea = 0;
+  const rows = UNITS.map(function (u) {
+    const qty = Math.max(0, Number(c.garments[u.id] || 0));
+    const across = Math.floor(W / u.w);
+    const deep = Math.floor(D / u.d);
+    const fitsHeight = u.h <= H;
+    const capacity = fitsHeight ? across * deep : 0;
+    const vol = qty * u.v;
+    used += vol;
+    usedArea += qty * u.w * u.d;
+    return { u: u, qty: qty, capacity: capacity, volume: vol, fits: fitsHeight, fit: qty <= capacity };
+  });
+  const pct = V > 0 ? Math.min(100, (used / V) * 100) : 0;
+  const cellCount = Number(c.garments.socks || 0) + Number(c.garments.underwear || 0);
+  const cells24 = Math.floor(cellCount / 24);
+  const rest = cellCount - cells24 * 24;
+  const cells16 = rest > 0 ? Math.ceil(rest / 16) : 0;
+  let divider;
+  if (cellCount === 0) divider = 'No cell-based divider required for this load.';
+  else {
+    const parts = [];
+    if (cells24) parts.push(cells24 + 'x 24-cell divider');
+    if (cells16) parts.push(cells16 + 'x 16-cell divider');
+    parts.push('one open lane for the remaining categories');
+    divider = parts.join(' + ');
+  }
+  return {
+    W: W, D: D, H: H, V: V, usable: usable, used: used, pct: pct, rows: rows,
+    areaPct: Math.min(100, (usedArea / (W * D)) * 100),
+    method: H < 12 ? 'Flat stack (drawer height below 12 cm)' : 'KonMari vertical file folding (drawer height 12 cm or above)',
+    divider: divider,
+    overflow: rows.filter(function (r) { return r.qty > 0 && !r.fit; }).map(function (r) { return r.u.name; })
+  };
+}
+
+function planSVG(res) {
+  const padX = 26, padY = 24;
+  const scale = Math.min(400 / res.W, 285 / res.D);
+  const w = res.W * scale, d = res.D * scale;
+  const vbW = Math.max(w + padX * 2, 460);
+  const x0 = (vbW - w) / 2, y0 = padY;
+
+  // shelf pack with reuse: later, shallower items slot into the leftover width of taller rows
+  const rows = [];
+  const placed = [];
+  let overflow = 0;
+  const order = res.rows.slice().sort(function (a, b) { return b.u.d - a.u.d || b.u.w - a.u.w; });
+  order.forEach(function (r) {
+    if (!r.qty) return;
+    const iw = r.u.w * scale, id = r.u.d * scale;
+    for (let i = 0; i < r.qty; i++) {
+      let row = null;
+      for (let k = 0; k < rows.length; k++) {
+        if (rows[k].x + iw <= w + 0.01 && id <= rows[k].h + 0.01) { row = rows[k]; break; }
+      }
+      if (!row) {
+        const y = rows.length ? rows[rows.length - 1].y + rows[rows.length - 1].h : 0;
+        if (y + id > d + 0.01) { overflow += 1; continue; }
+        row = { x: 0, y: y, h: id };
+        rows.push(row);
+      }
+      placed.push({ x: row.x, y: row.y, w: iw, h: id, color: r.u.color, name: r.u.name });
+      row.x += iw;
+    }
+  });
+
+  // legend, wrapped to the plate width
+  const legend = res.rows.filter(function (r) { return r.qty > 0; });
+  const step = 92;
+  const perLine = Math.max(1, Math.floor((vbW - padX * 2) / step));
+  const lines = Math.ceil(legend.length / perLine) || 0;
+  const legendTop = y0 + d + (overflow ? 30 : 20);
+  const vbH = legendTop + lines * 13 + 12;
+
+  let out = '<svg viewBox="0 0 ' + vbW + ' ' + vbH + '" role="img" aria-label="Top-down drawer plan">';
+  out += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + d + '" fill="#060910" stroke="var(--cyan)" stroke-opacity=".55" stroke-width="1.2"/>';
+  placed.forEach(function (p) {
+    out += '<rect x="' + (x0 + p.x) + '" y="' + (y0 + p.y) + '" width="' + p.w + '" height="' + p.h + '" fill="' + p.color + '" fill-opacity=".18" stroke="' + p.color + '" stroke-opacity=".7" stroke-width=".7"/>';
+  });
+  if (overflow) {
+    out += '<rect x="' + x0 + '" y="' + (y0 + d + 6) + '" width="' + w + '" height="16" fill="var(--magenta)" fill-opacity=".10" stroke="var(--magenta)" stroke-opacity=".6" stroke-width=".8" stroke-dasharray="4 3"/>';
+    out += '<text x="' + (x0 + 4) + '" y="' + (y0 + d + 17) + '" font-family="ui-monospace,monospace" font-size="7" letter-spacing="1" fill="var(--magenta)">' + overflow + ' ITEM(S) SPILL TO A SECOND LAYER</text>';
+  }
+  // dimension ticks
+  out += '<g stroke="#7d93b8" stroke-opacity=".45" stroke-width=".8">' +
+    '<line x1="' + x0 + '" y1="' + (y0 - 8) + '" x2="' + (x0 + w) + '" y2="' + (y0 - 8) + '"/>' +
+    '<line x1="' + (x0 - 8) + '" y1="' + y0 + '" x2="' + (x0 - 8) + '" y2="' + (y0 + d) + '"/></g>';
+  out += '<text x="' + (x0 + w / 2) + '" y="' + (y0 - 12) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#8fa6c9">' + res.W + ' CM</text>';
+  out += '<text x="' + (x0 - 12) + '" y="' + (y0 + d / 2) + '" text-anchor="middle" transform="rotate(-90 ' + (x0 - 12) + ' ' + (y0 + d / 2) + ')" font-family="ui-monospace,monospace" font-size="8" fill="#8fa6c9">' + res.D + ' CM</text>';
+  legend.forEach(function (r, i) {
+    const col = i % perLine, line = Math.floor(i / perLine);
+    const lx = x0 + col * step, ly = legendTop + line * 13;
+    out += '<rect x="' + lx + '" y="' + (ly - 6) + '" width="7" height="7" fill="' + r.u.color + '" fill-opacity=".5"/>';
+    out += '<text x="' + (lx + 11) + '" y="' + ly + '" font-family="ui-monospace,monospace" font-size="7" fill="#8b93a8">' + esc(r.u.name.toUpperCase()) + ' ' + r.qty + '</text>';
+  });
+  out += '</svg>';
+  return out;
+}
+
+function renderCalculator() {
+  const res = computeLayout();
+  const c = AppState.calculator;
+  const qtyRows = UNITS.map(function (u) {
+    return '<div class="qty-row"><span class="sw" style="background:' + u.color + ';color:' + u.color + '"></span>' +
+      '<span class="qname">' + esc(u.name) + '<small>' + u.w + ' x ' + u.d + ' x ' + u.h + ' cm / ' + fmt(u.v) + ' cm&sup3;</small></span>' +
+      '<input type="number" min="0" max="200" inputmode="numeric" data-qty="' + u.id + '" value="' + (c.garments[u.id] || 0) + '" aria-label="' + esc(u.name) + ' quantity" /></div>';
+  }).join('');
+
+  const breakdown = res.rows.map(function (r) {
+    return '<tr><td><span class="strong">' + esc(r.u.name) + '</span><div class="mono-sm">' + r.u.w + ' &times; ' + r.u.d + ' &times; ' + r.u.h + ' cm</div></td>' +
+      '<td class="mono-sm">' + r.qty + '</td>' +
+      '<td class="mono-sm">' + r.capacity + '</td>' +
+      '<td class="mono-sm">' + (r.fits ? fmt(r.volume) + ' cm&sup3;' : 'exceeds height') + '</td>' +
+      '<td>' + (r.qty > 0 && !r.fit ? '<span class="chip chip--magenta">over capacity</span>' : r.fits ? '<span class="chip chip--lime">fits</span>' : '<span class="chip">n/a</span>') + '</td></tr>';
+  }).join('');
+
+  return '<section class="view" id="calculator-view">' +
+    '<header class="view__head">' +
+      '<div class="eyebrow">Module 03 / Drawer geometry</div>' +
+      '<h1 class="view__title">Measure the <em>drawer</em>, not the mess.</h1>' +
+      '<p class="view__lede">Enter the interior dimensions and a garment load. The engine returns usable volume at an 85% fill allowance, per-type capacity, a top-down packing plan and the divider configuration that load implies.</p>' +
+    '</header>' +
+
+    '<div class="calc">' +
+      '<div class="panel">' +
+        '<div class="panel__head"><span class="panel__title"><b>Input</b></span><span class="panel__note">CM</span></div>' +
+        '<div class="fieldset">' +
+          '<div class="dims">' +
+            '<div class="num"><label for="cw">Width</label><input id="cw" type="number" min="10" max="300" step=".5" data-dim="w" value="' + c.w + '" /></div>' +
+            '<div class="num"><label for="cd">Depth</label><input id="cd" type="number" min="10" max="300" step=".5" data-dim="d" value="' + c.d + '" /></div>' +
+            '<div class="num"><label for="ch">Height</label><input id="ch" type="number" min="4" max="80" step=".5" data-dim="h" value="' + c.h + '" /></div>' +
+          '</div>' +
+          '<hr class="hr" />' +
+          '<div class="panel__title">Garment load</div>' +
+          qtyRows +
+        '</div>' +
+      '</div>' +
+
+      '<div style="display:grid;gap:16px">' +
+        '<div class="readout">' +
+          '<div class="stat"><div class="stat__k">Drawer volume</div><div class="stat__v">' + fmt(res.V) + ' <small>cm&sup3;</small></div></div>' +
+          '<div class="stat"><div class="stat__k">Usable @ 85%</div><div class="stat__v">' + fmt(res.usable) + ' <small>cm&sup3;</small></div></div>' +
+          '<div class="stat"><div class="stat__k">Load volume</div><div class="stat__v">' + fmt(res.used) + ' <small>cm&sup3;</small></div></div>' +
+          '<div class="stat stat--accent"><div class="stat__k">Utilisation</div><div class="stat__v">' + fmt(res.pct, 1) + ' <small>%</small></div></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel__head"><span class="panel__title"><b>Fill</b> indicator</span><span class="panel__note">' + (res.pct > 85 ? 'OVER ALLOWANCE' : 'WITHIN ALLOWANCE') + '</span></div>' +
+          '<div class="meter"><i style="width:' + clamp(res.pct, 0, 100) + '%"></i></div>' +
+          '<div style="height:14px"></div>' +
+          '<div class="callout"><span class="callout__label">Recommended layout</span>' + esc(res.method) + '</div>' +
+          '<div style="height:10px"></div>' +
+          '<div class="callout callout--magenta"><span class="callout__label">Divider configuration</span>' + esc(res.divider) + '</div>' +
+          (res.overflow.length ? '<div style="height:10px"></div><div class="callout callout--lime"><span class="callout__label">Capacity warning</span>' + esc(res.overflow.join(', ')) + ' exceed the projected cell count for this footprint.</div>' : '') +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel__head"><span class="panel__title"><b>Plan</b> / top-down, single layer</span><span class="panel__note">DRAWER ' + res.W + ' &times; ' + res.D + ' CM</span></div>' +
+          '<div class="plan-svg">' + planSVG(res) + '</div>' +
+        '</div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Category</th><th>Qty</th><th>Cell capacity</th><th>Volume</th><th>Status</th></tr></thead><tbody>' + breakdown + '</tbody></table></div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+
+/* ---- 04 accessories ---------------------------------------------------- */
+const ACCESSORIES = [
+  { name: 'Collapsible Fabric Dividers (16 / 24-Cell)', cat: 'Socks, underwear, ties, accessories', spec: '32 x 32 x 10 cm modular cellular grid', use: 'One folded item per cell; stops file-folded neighbours collapsing when one is removed.', src: '12 Pocket Drawer Box / 4 Pack Sock Dividers / Takealot 3 Grid' },
+  { name: 'DIY Accordion Felt Dividers', cat: 'Undergarments, socks, beanies', spec: '8 x 12 in stiff felt sheets, hot-glue grid', use: 'Expands like an accordion to fit any drawer width at near-zero cost.', src: 'How To DIY A Sock And Underwear Drawer Organizer' },
+  { name: 'Double Hanging Rod System', cat: 'T-shirts, dress shirts, folded-pant hangers', spec: 'Secondary rod at 42 in off the floor', use: 'Doubles vertical hang capacity for short garments with no new footprint.', src: 'Closet Design Guide - Organized Living / Wdrobe / Ideal House' },
+  { name: 'Short-Hang Modular Shelving', cat: 'Sweaters, denim, heavy knits', spec: '5-shelf stackable column, 12-14 in spacing', use: 'Keeps heavy knits off hangers so shoulders do not stretch.', src: 'Closet Design Guide - Organized Living / Miller Metcalfe' },
+  { name: 'Clear Acrylic / Plastic Bins', cat: 'T-shirts, accessories, small apparel', spec: 'Transparent open-front bins', use: 'Establishes a visual boundary while keeping horizontal file visibility.', src: "5 Brilliant Storage Ideas We're Borrowing from the Neat Method" },
+  { name: 'DIY Clothes-Folding Board', cat: 'T-shirts, graphic tees, long sleeves', spec: '3 x 2 grid, 10 x 12 in panels, taped hinges', use: 'Produces uniform 10 x 12 in folds in under five seconds.', src: 'DIY Clothes-Folding Board - Make Magazine' },
+  { name: 'Pillowcase Storage Sleeves', cat: 'Bedding sets, fitted and flat sheets', spec: 'One complete set per matching pillowcase', use: 'Creates stackable linen packages that pull out as a whole set.', src: 'Closet Organization Ideas That Work in Real South African Bedrooms' },
+  { name: 'Vacuum Bags & Under-Bed Bins', cat: 'Off-season coats, heavy woolens', spec: 'Airtight sealed compression', use: 'Protects off-season textiles from dust, pests and moisture under the bed.', src: 'The Ultimate Guide to Seasonal Wardrobe Rotation / Squarespace Cleanout' },
+  { name: 'S-Hooks & Velvet Hangers', cat: 'Denim, delicate tops, camisoles', spec: 'Non-slip velvet, belt-loop hooks', use: 'Hangs denim by the belt loop and holds delicates without shoulder puckering.', src: 'Best Ideas and Inspiration for Organizing Your Small Closet / Wdrobe' }
+];
+
+function accordionSVG() {
+  let out = '<div class="plan-svg"><svg viewBox="0 0 360 220" role="img" aria-label="Felt accordion divider expanded grid">';
+  out += '<rect x="72" y="34" width="216" height="140" fill="rgba(0,240,255,.03)" stroke="var(--cyan)" stroke-opacity=".45" stroke-width="1"/>';
+  for (let c = 1; c < 4; c++) {
+    const x = 72 + c * 54;
+    out += '<path d="M' + x + ' 34 L' + (x + 8) + ' 69 L' + (x - 8) + ' 104 L' + (x + 8) + ' 139 L' + x + ' 174" fill="none" stroke="var(--magenta)" stroke-opacity=".55" stroke-width="1" stroke-dasharray="4 3"/>';
+  }
+  for (let r = 1; r < 5; r++) {
+    const y = 34 + r * 28;
+    out += '<line x1="72" y1="' + y + '" x2="288" y2="' + y + '" stroke="var(--lime)" stroke-opacity=".22" stroke-width=".7" stroke-dasharray="3 3"/>';
+  }
+  out += '<path d="M60 104 L44 104 M300 104 L316 104" stroke="var(--lime)" stroke-width="1.1" stroke-dasharray="4 3"/>';
+  out += '<path d="M44 104 l7 -4 M44 104 l7 4 M316 104 l-7 -4 M316 104 l-7 4" stroke="var(--lime)" stroke-width="1.1" fill="none"/>';
+  out += '<text x="60" y="96" text-anchor="end" font-family="ui-monospace,monospace" font-size="7" fill="var(--lime)">PULL</text>';
+  out += '<text x="300" y="96" font-family="ui-monospace,monospace" font-size="7" fill="var(--lime)">EXPAND</text>';
+  out += '<text x="72" y="28" font-family="ui-monospace,monospace" font-size="7" letter-spacing="1" fill="#8fa6c9">TOP VIEW / 4 COLUMNS x 5 ROWS</text>';
+  out += '<text x="72" y="196" font-family="ui-monospace,monospace" font-size="7" fill="#5d6578">CELL OPENING 8 x 6 IN / ZIGZAG GLUE JOINTS</text>';
+  out += '</svg></div>';
+  return out;
+}
+
+function renderAccessories() {
+  const cards = ACCESSORIES.map(function (a, i) {
+    return '<article class="acc">' +
+      '<span class="acc__num">TOOL ' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<div class="acc__name">' + esc(a.name) + '</div>' +
+      '<div class="acc__spec">' + esc(a.spec) + '</div>' +
+      '<div class="acc__use"><b style="color:var(--text)">Pairs with:</b> ' + esc(a.cat) + '</div>' +
+      '<div class="acc__use">' + esc(a.use) + '</div>' +
+      '<div class="acc__src">' + esc(a.src) + '</div>' +
+    '</article>';
+  }).join('');
+
+  return '<section class="view" id="accessories-view">' +
+    '<header class="view__head">' +
+      '<div class="eyebrow">Module 04 / Accessories &amp; DIY build</div>' +
+      '<h1 class="view__title">Match the <em>hardware</em>.</h1>' +
+      '<p class="view__lede">Nine storage tools, each tied to the garment class it actually solves for. Two of them are buildable from materials you already own.</p>' +
+    '</header>' +
+    '<div class="acc-grid">' + cards + '</div>' +
+
+    '<div style="height:26px"></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">' +
+
+      '<div class="panel">' +
+        '<div class="panel__head"><span class="panel__title"><b>DIY</b> / felt accordion</span><span class="panel__note">CUT LIST</span></div>' +
+        '<div class="table-wrap"><table style="min-width:0"><tbody>' +
+          '<tr><td>Stiff felt sheets</td><td class="mono-sm">5 x (8 x 12 in)</td></tr>' +
+          '<tr><td>Halved panels</td><td class="mono-sm">10 x (8 x 6 in)</td></tr>' +
+          '<tr><td>Glue line pattern</td><td class="mono-sm">alternating 2 / 3 vertical lines</td></tr>' +
+          '<tr><td>Finished cells</td><td class="mono-sm">4 columns x 5 rows = 20 cells</td></tr>' +
+          '<tr><td>Cell opening</td><td class="mono-sm">approx. 8 x 6 in when expanded</td></tr>' +
+        '</tbody></table></div>' +
+        '<div style="height:12px"></div>' +
+        accordionSVG() +
+        '<div style="height:10px"></div>' +
+        '<div class="callout callout--lime"><span class="callout__label">Assembly sequence</span>Halve the stack, glue three lines across the lower stack, press the upper stack on, then pull the sides outward to open the accordion.</div>' +
+      '</div>' +
+
+      '<div class="panel">' +
+        '<div class="panel__head"><span class="panel__title"><b>DIY</b> / folding board</span><span class="panel__note">BLUEPRINT</span></div>' +
+        boardSVG() +
+        '<div style="height:10px"></div>' +
+        '<div class="callout"><span class="callout__label">Build spec</span>Six 10 x 12 in corrugated panels in a 3 x 2 grid: 30 x 24 in overall, duct-taped at the two vertical seams and the centre horizontal seam with a 2 mm expansion gap.</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+
+function boardSVG() {
+  const s = 30;
+  const px = function (u) { return u * s; };
+  let out = '<div class="plan-svg"><svg viewBox="0 0 360 300" role="img" aria-label="Folding board panel blueprint">';
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 3; c++) {
+      const x = 30 + c * 100, y = 40 + r * 120;
+      out += '<rect x="' + x + '" y="' + y + '" width="96" height="116" fill="rgba(0,240,255,.04)" stroke="var(--cyan)" stroke-opacity=".45" stroke-width=".9"/>';
+      out += '<text x="' + (x + 48) + '" y="' + (y + 60) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#8b93a8">10 x 12 IN</text>';
+      out += '<text x="' + (x + 48) + '" y="' + (y + 72) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6" fill="#5d6578">PANEL ' + (r * 3 + c + 1) + '</text>';
+    }
+  }
+  out += '<path d="M226 40 L226 276" stroke="var(--magenta)" stroke-width="2" stroke-dasharray="6 4"/>';
+  out += '<path d="M126 40 L126 276" stroke="var(--magenta)" stroke-width="2" stroke-dasharray="6 4"/>';
+  out += '<path d="M30 156 L326 156" stroke="var(--lime)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  out += '<text x="228" y="34" font-family="ui-monospace,monospace" font-size="7" fill="var(--magenta)">TAPE</text>';
+  out += '<text x="132" y="34" font-family="ui-monospace,monospace" font-size="7" fill="var(--magenta)">TAPE</text>';
+  out += '<text x="332" y="160" font-family="ui-monospace,monospace" font-size="7" fill="var(--lime)">HINGE</text>';
+  out += '<text x="30" y="290" font-family="ui-monospace,monospace" font-size="7" fill="#5d6578">OVERALL 30 x 24 IN / 2 MM GAP AT EVERY SEAM</text>';
+  out += '</svg></div>';
+  return out;
+}
+
+/* ---- 05 rotation ------------------------------------------------------- */
+const PHASES = [
+  { t: 'Pre-cleanout audit', d: 'Sort every item into keep, repair, donate or recycle. Nothing enters storage before it passes this gate.' },
+  { t: 'Wash and dry', d: 'Launder all off-season textiles. Body oils left in the fibre are what attract moths during storage.' },
+  { t: 'Fold for compression', d: 'Ranger roll for soft goods, flat compression stacks for rigid items. Travel folds go in the containers.' },
+  { t: 'Pack airtight', d: 'Vacuum bags for coats and woolens, under-bed bins for everything that cannot take compression.' },
+  { t: 'Label and schedule', d: 'Tag every container with its season and contents, then set the calendar reminder for the next rotation.' }
+];
+
+function containers() {
+  return AppState.rotation.containers;
+}
+
+function saveRotation() {
+  try {
+    localStorage.setItem('czf.rotation.v1', JSON.stringify({ season: AppState.rotation.currentSeason, containers: containers() }));
+  } catch (e) { /* storage unavailable: state stays in memory */ }
+}
+
+function loadRotation() {
+  try {
+    const raw = localStorage.getItem('czf.rotation.v1');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data && Array.isArray(data.containers)) {
+      AppState.rotation.containers = data.containers;
+      if (data.season) AppState.rotation.currentSeason = data.season;
+    }
+  } catch (e) { /* corrupt or unavailable storage is ignored */ }
+}
+
+function renderRotation() {
+  const phases = PHASES.map(function (p, i) {
+    return '<div class="phase"><div class="phase__n">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div><div class="phase__t">' + esc(p.t) + '</div><div class="phase__d">' + esc(p.d) + '</div></div></div>';
+  }).join('');
+
+  const list = containers();
+  const rows = list.length ? list.map(function (c, i) {
+    return '<div class="container-row"><div><div class="c-name">' + esc(c.name) + '</div>' +
+      '<div class="c-tags">' + esc(c.tags || 'untagged') + ' &middot; next rotation ' + esc(c.date || 'unset') + '</div></div>' +
+      '<button class="btn btn--sm btn--ghost" data-action="remove-container" data-i="' + i + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></div>';
+  }).join('') : '<div class="empty" style="padding:26px">NO CONTAINERS LOGGED FOR THIS ROTATION.</div>';
+
+  const seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
+  const seasonOpts = seasons.map(function (s) {
+    return '<option value="' + s + '"' + (s === AppState.rotation.currentSeason ? ' selected' : '') + '>' + s + '</option>';
+  }).join('');
+
+  return '<section class="view" id="rotation-view">' +
+    '<header class="view__head">' +
+      '<div class="eyebrow">Module 05 / Seasonal rotation</div>' +
+      '<h1 class="view__title">Store the <em>season</em>, not the pile.</h1>' +
+      '<p class="view__lede">A five-phase rotation closes the loop: audit, wash, fold, pack, label. Log the containers you actually fill so the next rotation is a lookup instead of a search.</p>' +
+    '</header>' +
+
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">' +
+      '<div class="panel">' +
+        '<div class="panel__head"><span class="panel__title"><b>Phase</b> workflow</span><span class="panel__note">END OF SEASON</span></div>' +
+        '<div class="phases">' + phases + '</div>' +
+      '</div>' +
+
+      '<div style="display:grid;gap:16px">' +
+        '<div class="panel">' +
+          '<div class="panel__head"><span class="panel__title"><b>Container</b> log</span><span class="panel__note">' + list.length + ' LOGGED</span></div>' +
+          '<div class="form-row">' +
+            '<div class="num"><label for="cname">Container</label><input id="cname" data-input="cname" placeholder="Under-bed bin 02" /></div>' +
+            '<div class="num"><label for="ctags">Contents</label><input id="ctags" data-input="ctags" placeholder="Woolens, scarves" /></div>' +
+            '<div class="num"><label for="cdate">Next rotation</label><input id="cdate" type="date" data-input="cdate" /></div>' +
+          '</div>' +
+          '<div style="height:10px"></div>' +
+          '<button class="btn btn--primary" data-action="add-container">Log container</button>' +
+          '<div style="height:14px"></div>' +
+          '<div class="containers">' + rows + '</div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel__head"><span class="panel__title"><b>Current</b> season</span><span class="panel__note">ROTATION CYCLE</span></div>' +
+          '<div class="field field--select"><select class="select" data-action="season" aria-label="Current season" style="width:100%">' + seasonOpts + '</select></div>' +
+          '<div style="height:12px"></div>' +
+          '<div class="callout callout--lime"><span class="callout__label">Storage rule</span>Never compress a down coat past firmness, and never store a woolen unwashed: both failure modes are permanent.</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+/* ==========================================================================
+   Router, event delegation, boot
+   ========================================================================== */
+const VIEW_RENDERERS = {
+  directory: renderDirectory,
+  visualizer: renderVisualizer,
+  calculator: renderCalculator,
+  accessories: renderAccessories,
+  rotation: renderRotation
+};
+
+function syncAutoButton() {
+  const b = $('[data-action="auto"]');
+  if (!b) return;
+  if (AppState.autoplay) { b.classList.add('btn--primary'); b.textContent = 'Pause'; }
+  else { b.classList.remove('btn--primary'); b.textContent = 'Auto-play'; }
+}
+
+function render() {
+  const fn = VIEW_RENDERERS[AppState.activeTab] || renderDirectory;
+  const root = $('#app-root');
+  root.innerHTML = fn();
+  $$('.tab').forEach(function (tab) {
+    const active = tab.getAttribute('data-view') === AppState.activeTab;
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    if (active) {
+      const strip = tab.parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth + 1) {
+        const left = tab.offsetLeft - strip.offsetLeft;
+        const right = left + tab.offsetWidth;
+        if (left < strip.scrollLeft || right > strip.scrollLeft + strip.clientWidth) {
+          strip.scrollTo({ left: Math.max(0, left - 14), behavior: 'smooth' });
+        }
+      }
+    }
+  });
+  syncAutoButton();
+  if (AppState.activeTab !== 'visualizer') stopAuto();
+}
+
+function setTab(view, push) {
+  if (!VIEW_RENDERERS[view]) view = 'directory';
+  if (view !== 'visualizer') stopAuto();
+  AppState.activeTab = view;
+  if (push !== false) {
+    if (history.replaceState) history.replaceState(null, '', '#' + view);
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toast(msg) {
+  const old = $('.toast');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.setAttribute('aria-live', 'polite');
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 2600);
+}
+
+/* ---- events ------------------------------------------------------------ */
+document.addEventListener('click', function (e) {
+  const tab = e.target.closest('.tab');
+  if (tab) { setTab(tab.getAttribute('data-view')); return; }
+
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.getAttribute('data-action');
+
+  if (action === 'open') { openTechnique(el.getAttribute('data-id')); return; }
+  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'scrim') { if (e.target === el) closeModal(); return; }
+  if (action === 'visualize') {
+    AppState.activeItem = el.getAttribute('data-id');
+    AppState.visualizerStep = 0;
+    closeModal();
+    setTab('visualizer');
+    return;
+  }
+  if (action === 'prev') {
+    stopAuto();
+    AppState.visualizerStep = Math.max(0, AppState.visualizerStep - 1);
+    render();
+    return;
+  }
+  if (action === 'next') {
+    const t = byId(AppState.activeItem) || TECHNIQUES[0];
+    stopAuto();
+    AppState.visualizerStep = Math.min(t.steps.length - 1, AppState.visualizerStep + 1);
+    render();
+    return;
+  }
+  if (action === 'auto') {
+    if (AppState.autoplay) stopAuto();
+    else startAuto();
+    syncAutoButton();
+    return;
+  }
+  if (action === 'goto') {
+    stopAuto();
+    AppState.visualizerStep = Number(el.getAttribute('data-i')) || 0;
+    render();
+    return;
+  }
+  if (action === 'add-container') {
+    const name = ($('[data-input="cname"]') || {}).value || '';
+    const tags = ($('[data-input="ctags"]') || {}).value || '';
+    const date = ($('[data-input="cdate"]') || {}).value || '';
+    if (!name.trim()) { toast('NAME THE CONTAINER FIRST'); return; }
+    AppState.rotation.containers.push({ name: name.trim(), tags: tags.trim(), date: date });
+    saveRotation();
+    render();
+    toast('CONTAINER LOGGED');
+    return;
+  }
+  if (action === 'remove-container') {
+    const i = Number(el.getAttribute('data-i'));
+    const list = AppState.rotation.containers;
+    if (i >= 0 && i < list.length) {
+      list.splice(i, 1);
+      saveRotation();
+      render();
+      toast('CONTAINER REMOVED');
+    }
+    return;
+  }
+});
+
+document.addEventListener('input', function (e) {
+  const el = e.target;
+  if (el.id === 'search') {
+    AppState.searchQuery = el.value;
+    const results = $('#dir-results');
+    const count = $('#dir-count');
+    if (results) results.innerHTML = directoryResults();
+    if (count) {
+      const n = filteredTechniques().length;
+      count.innerHTML = '<b>' + n + '</b> / ' + TECHNIQUES.length + ' methods';
+    }
+    return;
+  }
+  if (el.hasAttribute('data-qty')) {
+    AppState.calculator.garments[el.getAttribute('data-qty')] = clamp(Number(el.value) || 0, 0, 200);
+    rerenderCalculator(el);
+    return;
+  }
+  if (el.hasAttribute('data-dim')) {
+    AppState.calculator[el.getAttribute('data-dim')] = clamp(Number(el.value) || 1, 1, 400);
+    rerenderCalculator(el);
+  }
+});
+
+function rerenderCalculator(focused) {
+  const key = focused && focused.hasAttribute('data-qty') ? focused.getAttribute('data-qty') : null;
+  const dim = focused && focused.getAttribute('data-dim');
+  render();
+  let target = null;
+  if (key) target = $('[data-qty="' + key + '"]');
+  if (dim) target = $('[data-dim="' + dim + '"]');
+  if (target) {
+    target.focus();
+    if (target.setSelectionRange && target.type === 'number') {
+      try { target.setSelectionRange(target.value.length, target.value.length); } catch (err) { /* number inputs may reject selection */ }
+    }
+  }
+}
+
+document.addEventListener('change', function (e) {
+  const el = e.target;
+  if (el.hasAttribute('data-filter')) {
+    AppState.filters[el.getAttribute('data-filter')] = el.value;
+    const results = $('#dir-results');
+    const count = $('#dir-count');
+    if (results) results.innerHTML = directoryResults();
+    if (count) {
+      const n = filteredTechniques().length;
+      count.innerHTML = '<b>' + n + '</b> / ' + TECHNIQUES.length + ' methods';
+    }
+    return;
+  }
+  if (el.getAttribute('data-action') === 'pick-tech') {
+    AppState.activeItem = el.value;
+    AppState.visualizerStep = 0;
+    stopAuto();
+    render();
+    return;
+  }
+  if (el.getAttribute('data-action') === 'season') {
+    AppState.rotation.currentSeason = el.value;
+    saveRotation();
+    toast('SEASON SET TO ' + el.value.toUpperCase());
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    if ($('.modal-scrim')) { closeModal(); return; }
+  }
+  if (e.key === 'Tab') {
+    const scrim = $('.modal-scrim');
+    if (scrim) {
+      const f = scrim.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (f.length) {
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  }
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if (typing) return;
+  if (AppState.activeTab === 'visualizer') {
+    const t = byId(AppState.activeItem) || TECHNIQUES[0];
+    if (e.key === 'ArrowRight') {
+      stopAuto();
+      AppState.visualizerStep = Math.min(t.steps.length - 1, AppState.visualizerStep + 1);
+      render();
+    }
+    if (e.key === 'ArrowLeft') {
+      stopAuto();
+      AppState.visualizerStep = Math.max(0, AppState.visualizerStep - 1);
+      render();
+    }
+  }
+});
+
+/* ---- boot -------------------------------------------------------------- */
+function boot() {
+  document.body.insertAdjacentHTML('afterbegin', SVG_DEFS);
+  loadRotation();
+  const hash = (location.hash || '').replace('#', '');
+  if (VIEW_RENDERERS[hash]) AppState.activeTab = hash;
+  $('#tally-methods').textContent = String(TECHNIQUES.length);
+  $('#tally-types').textContent = String(CATEGORIES.length);
+  $('#tally-tools').textContent = String(ACCESSORIES.length);
+  render();
+}
+
+boot();
+</script>
+</body>
+</html>
